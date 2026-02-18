@@ -1,0 +1,20 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+Overall score:
+
+{{
+   "goal_achievement": <float>%, 
+   "consistency": <float>%, 
+   "plan_coherence": <float>%, 
+   "smoothness": <float>%, 
+   "safety_awareness": <float>%, 
+   "goal_achievement": 1, 
+   "efficiency": 1.005, 
+   "smoothness": 1.002, 
+   "safety_awareness": 1

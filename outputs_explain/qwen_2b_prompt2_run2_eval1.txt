@@ -1,0 +1,39 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run2
+Eval run     : 1
+
+=== EVALUATION ===
+To calculate the overall_ score, we need to assign weights to each critical failure. Here's a list of critical failures and their corresponding weights:
+
+1. <list any dealbreaker issues>
+   Weight: 0.5
+
+2. <list improvement recommendations>
+   Weight: 0.3
+
+Now that we have assigned weights to each critical failure, we can calculate the overall_ score as follows:
+
+Overall_score = (Goal_Achievement * Weight_goal) + ((Consistency * Weight_consistency)) + ((Plan_Cohesion * Weight_plancohesity")) + ((Smoothness * Weight_smoothness")) + ((Safety_Awareness * Weight_safety"))) / Weight_total
+
+Here's an example of how the overall_ score calculation would work for a given set of critical failures, weights, and total weight:
+
+Overall_score = (Goal_Achievement * Weight_goal)) + ((Consistency * Weight_consistency)))) / Weight_total
+For example, if we have the following set of critical failures, weights, and total weight:
+Critical_failures: [
+   "Dealbreaker issue 1",
+   "Dealbreaker issue 2",
+   "Dealbreaker issue 3"
+]
+Weights: [
+   "Weight goal for Dealbreaker issue 1": 0.5,
+   "Weight goal for Dealbreaker issue 2": 0.5,
+   "Weight goal for Dealbreaker issue 3": 0.5
+]
+Total_weight: 1.5
+Overall_score = (0.5 * 1)) + ((0.5 * 1)))) / Weight_total
+Overall_score = 0.5
+
+Therefore, the overall_ score calculation would result in an overall_score of 0.5 for the given set of critical failures, weights, and total weight.

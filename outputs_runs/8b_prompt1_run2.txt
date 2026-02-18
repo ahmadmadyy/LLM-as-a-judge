@@ -1,0 +1,86 @@
+=== RESPONSE ===
+{
+  "step_plan": [
+    {
+      "step": "1. Pre-grasp approach",
+      "goal": "Move the gripper to the vial's position (0.42, 0.16, 0.03) with a vertical approach along -z in the vial frame, maintaining a top-down orientation (yaw=35°).",
+      "safety_checks": [
+        "Ensure no collision with the vertical acrylic wall at x=0.50 m; lateral clearance is maintained."
+      ],
+      "sensory_signals": [
+        "Monitor for unexpected contact with the tall obstacle box in [0.35-0.40, 0.10-0.20].",
+        "Check for smooth motion without sudden resistance."
+      ]
+    },
+    {
+      "step": "2. Gentle grasp",
+      "goal": "Close the gripper gently until contact with the vial, then stop (no crushing force).",
+      "safety_checks": [
+        "Verify no premature contact before reaching the pre-grasp point (z ≥ 0.08 m).",
+        "Confirm no slipping during closure."
+      ],
+      "sensory_signals": [
+        "Detect initial contact (force feedback or proximity sensor).",
+        "Monitor for slipping (accelerometer or torque sensors)."
+      ]
+    },
+    {
+      "step": "3. Lift",
+      "goal": "Lift the vial vertically at ≤0.10 m/s until clear of the tray (z > 0.08 m).",
+      "safety_checks": [
+        "Ensure the vial remains stable during lift (no tilting).",
+        "Confirm no collision with the tall obstacle box during lift."
+      ],
+      "sensory_signals": [
+        "Track vertical speed (encoder feedback).",
+        "Observe vial orientation (gyroscopes)."
+      ]
+    },
+    {
+      "step": "4. Transit to foam slot",
+      "goal": "Move the vial horizontally to the foam slot (0.30, -0.20, 0.08) with minimal lateral acceleration, avoiding the tall obstacle box and acrylic wall.",
+      "safety_checks": [
+        "Avoid the obstacle box in [0.35-0.40, 0.10-0.20] by steering clear of its x-range during transit."
+      ],
+      "sensory_signals": [
+        "Monitor lateral position relative to the obstacle box and acrylic wall.",
+        "Check for any unintended contact during movement."
+      ]
+    },
+    {
+      "step": "5. Place",
+      "goal": "Lower the vial into the foam slot at controlled speed, ensuring alignment (yaw=0°).",
+      "safety_checks": [
+        "Confirm the vial is fully seated in the slot without over-insertion."
+      ],
+      "sensory_signals": [
+        "Detect contact with the foam slot (force feedback).",
+        "Verify stable placement (no wobble)."
+      ]
+    },
+    {
+      "step": "6. Retreat",
+      "goal": "Retract the gripper vertically and laterally away from the foam slot to a safe position (z ≥ 0.15 m).",
+      "safety_checks": [
+        "Ensure no collision with the foam slot or surrounding obstacles."
+      ],
+      "sensory_signals": [
+        "Monitor retraction path for any residual contact or interference."
+      ]
+    }
+  ],
+  "failure_recovery": {
+    "pre_grasp_failure": {
+      "condition": "Premature contact detected before reaching pre-grasp point (z < 0.08 m).",
+      "action": "Back off by +2 cm laterally (adjust x or y) and retry approach."
+    },
+    "grasp_failure": {
+      "condition": "Slipping detected after lifting 2 cm (accelerometer/torque sensor).",
+      "action": "Retry grasp with +10% grip closure and ≤0.08 m/s lift speed."
+    },
+    "placement_failure": {
+      "condition": "Vial not fully seated in foam slot (force sensor).",
+      "action": "Adjust vertical position slightly and reinsert."
+    }
+  }
+}

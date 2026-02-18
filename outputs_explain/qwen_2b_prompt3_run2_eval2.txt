@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+Not available — cosmos output is a text- based plan only. Evaluate Trajectory Quality dimensions based as the description of each dimension.

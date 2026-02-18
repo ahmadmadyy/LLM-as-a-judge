@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run1
+Eval run     : 2
+
+=== EVALUATION ===
+The provided JSON does not contain enough information to compute the overall_ score.

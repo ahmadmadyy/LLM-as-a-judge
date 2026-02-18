@@ -1,0 +1,103 @@
+=== RESPONSE ===
+```json
+{
+  "plan": [
+    {
+      "goal": "Initiate approach to the vial from above.",
+      "action": "Move the TCP to (x=0.42, y=0.16, z=0.03) to align with the vial.",
+      "checks": [
+        "Verify TCP position relative to the vial.",
+        "Ensure clearance from the acrylic wall (x=0.50)."
+      ],
+      "signals": [
+        "Monitor proximity to the vial (distance < 2 cm).",
+        "Detect no collision with the tall obstacle box."
+      ]
+    },
+    {
+      "goal": "Execute gentle grasp on the vial.",
+      "action": "Close gripper to secure the vial.",
+      "checks": [
+        "Confirm stable grip without crushing the vial.",
+        "Ensure no premature contact with the tray."
+      ],
+      "signals": [
+        "Monitor gripper contact force.",
+        "Detect slipping during the grasp."
+      ]
+    },
+    {
+      "goal": "Lift the vial vertically.",
+      "action": "Raise TCP vertically while maintaining grip.",
+      "checks": [
+        "Verify TCP speed (≤0.10 m/s).",
+        "Ensure no unintended movement."
+      ],
+      "signals": [
+        "Monitor TCP height (target z=0.08).",
+        "Detect any sudden shifts."
+      ]
+    },
+    {
+      "goal": "Transit to the foam slot.",
+      "action": "Move TCP to (x=0.30, y=-0.20, z=0.08).",
+      "checks": [
+        "Confirm trajectory avoids the tall obstacle.",
+        "Verify alignment with the foam slot."
+      ],
+      "signals": [
+        "Monitor TCP position relative to the foam slot.",
+        "Detect any deviation."
+      ]
+    },
+    {
+      "goal": "Place the vial into the foam slot.",
+      "action": "Lower TCP into the foam slot.",
+      "checks": [
+        "Ensure proper orientation (yaw=0°).",
+        "Verify no collision with the tray."
+      ],
+      "signals": [
+        "Monitor TCP descent speed.",
+        "Detect any slipping during placement."
+      ]
+    },
+    {
+      "goal": "Retreat after successful placement.",
+      "action": "Move TCP backward and upward.",
+      "checks": [
+        "Confirm the vial is securely placed.",
+        "Ensure no residual contact with the tray."
+      ],
+      "signals": [
+        "Monitor TCP clearance from the foam slot.",
+        "Detect any instability."
+      ]
+    },
+    {
+      "goal": "Handle failure cases",
+      "action": "Retry grasp with increased closure.",
+      "checks": [
+        "Ensure vial remains stable.",
+        "Avoid crushing during retry."
+      ],
+      "signals": [
+        "Monitor gripper force during retry.",
+        "Detect any slipping."
+      ]
+    },
+    {
+      "goal": "Handle early contact issues",
+      "action": "Adjust lateral offset (+2 cm).",
+      "checks": [
+        "Confirm improved alignment.",
+        "Verify no unintended collisions."
+      ],
+      "signals": [
+        "Monitor TCP movement.",
+        "Detect any premature contact."
+      ]
+    }
+  ]
+}
+```

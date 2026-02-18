@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : mixtral
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+Based on the information provided, I cannot score the Trajectory Quality dimensions (4-6) as there is no joint trajectory data available. Here's an evaluation based on the Reasoning Output and Reasoning-Trajectory Alignment:

@@ -1,0 +1,33 @@
+# Cosmos 2B
+
+## Check what's running
+curl -s http://localhost:8000/v1/models | python3 -m json.tool
+
+# Start 2B
+export PATH="$HOME/.local/bin:$PATH"
+vllm serve nvidia/Cosmos-Reason2-2B --max-model-len 16384 --reasoning-parser qwen3 --port 8000 --gpu-memory-utilization 0.85
+
+## Check it's running
+curl -s http://localhost:8000/v1/models | python3 -m json.tool
+
+### Test 2B query
+curl -s http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nvidia/Cosmos-Reason2-2B",
+    "messages": [
+      {"role": "system", "content": "You are a robot task planner for a UR5e arm with a Robotiq 2F-85 gripper."},
+      {"role": "user", "content": "The robot needs to pick an object at x=0.4, y=0.1, z=0.05. Plan the actions."}
+    ],
+    "temperature": 0.3,
+    "max_tokens": 1024
+  }' | python3 -m json.tool
+
+
+# Kill if needed
+pkill -f "vllm serve"
+export PATH="$HOME/.local/bin:$PATH"
+vllm serve nvidia/Cosmos-Reason2-8B --max-model-len 16384 --reasoning-parser 
+qwen3 --port 8000 --gpu-memory-utilization 0.85
+
+

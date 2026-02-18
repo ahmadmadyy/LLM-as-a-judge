@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt1
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+Unfortunately, you haven't provided any values to calculate the weighted average. Could you please provide the values?

@@ -1,0 +1,34 @@
+=== RESPONSE ===
+1) Approach and Alignment Strategy:
+   a) Move to the screw hole position (0.55, -0.10, 0.12) m using position control.
+   b) Perform a spiral search in x,y with radius 1 mm to ensure proper alignment and avoid cross-threading.
+   c) Align the tool bit with the hole axis (yaw=90°, pitch=0°, roll=0°) using visual or force feedback.
+   d) Descend vertically to make contact with the screw hole while monitoring Fz.
+
+2) Contact Detection and Transition Conditions:
+   a) Detect contact when Fz increases above 5 N (indicating tool tip engagement).
+   b) Transition to tightening phase upon stable contact (Fz stabilizes within 0.5 N).
+   c) Begin torque generation by applying controlled downward force (max 20 N) while rotating the tool.
+
+3) Cross-Thread Detection Logic:
+   a) Monitor torque (Tx) during the first 30° of rotation.
+   b) If Tx exceeds 0.4 Nm within this range, stop immediately.
+   c) Retract 5 mm vertically, perform a spiral search (1 mm radius), and retry insertion.
+
+4) Pseudo-Code State Machine:
+   State 1: Approach (position to hole, align tool)
+   State 2: Spiral Search (1 mm radius in x,y)
+   State 3: Contact Detection (Fz > 5 N, stabilize)
+   State 4: Tightening (apply torque, monitor Tx)
+   State 5: Cross-Thread Retry (if Tx > 0.4 Nm, retract, search, retry)
+
+5) Safety Constraints Checklist:
+   - Max downward force: 20 N (enforced).
+   - Target torque: 0.9 ± 0.05 Nm (stop at threshold).
+   - Cross-thread detection: Tx > 0.4 Nm within 30° (mandatory stop).
+   - Spiral search radius: ≤1 mm (precision limit).
+   - Lateral misalignment: ≤1.0 mm (tolerance).
+   - Angular misalignment: ≤2° (tolerance).
+   - Tool rotation angle: monitored for alignment (c).
+   - Wrist force/torque feedback: continuously read (a).
+   - Joint torque feedback: continuously read (b).

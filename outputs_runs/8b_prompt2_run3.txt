@@ -1,0 +1,36 @@
+=== RESPONSE ===
+1) Approach and Alignment Strategy:
+- Move to hole position (0.55, -0.10, 0.12) using position control in x,y,z.
+- Perform a 1mm spiral search in x,y around the target to ensure no obstructions.
+- Align tool bit axis with hole axis (z-axis) using visual feedback or force-torque sensor (Tx/Ty near zero).
+- Descend slowly while monitoring Fz for contact; stop at 1-2mm above hole surface.
+
+2) Contact Detection and Transition:
+- Contact detected when Fz increases rapidly (threshold: 5N). Transition to force control.
+- Confirm alignment: Tx/Ty < 0.1 Nm (no rotation needed). Proceed to torque application.
+
+3) Cross-thread Detection Logic:
+- Monitor torque during first 30° rotation: if torque exceeds 0.4 Nm, trigger cross-thread detection.
+- Upon detection, retract tool 5mm upward, pause, then initiate spiral search (0.5mm radius in x,y) for 30 cycles.
+- Retry insertion, ensuring torque stays below 0.4 Nm during initial engagement.
+
+4) Pseudo-code State Machine:
+- State 1: Home Position (UR5e at default pose)
+- State 2: Move to Hole (position control to (0.55, -0.10, 0.12))
+- State 3: Spiral Search (1mm radius in x,y; check for obstructions)
+- State 4: Align Tool (force-torque feedback to Tx/Ty < 0.1 Nm)
+- State 5: Descend to Contact (Fz ramp-up; stop at 1-2mm above hole)
+- State 6: Force Control (maintain Fz ~10N, Tx/Ty monitoring)
+- State 7: Torque Application (rotate tool while monitoring torque)
+- State 8: Cross-thread Check (if torque >0.4 Nm in first 30°, goto State 9)
+- State 9: Retract and Retry (move up 5mm, spiral search 0.5mm, retry insertion)
+- State 10: Tighten to Target (stop when torque reaches 0.9 ±0.05 Nm)
+
+5) Safety Constraints Checklist:
+- Max downward force: 20N (enforced in State 6).
+- Torque limits: 0.4 Nm (cross-thread threshold), 0.9 Nm (target).
+- Lateral misalignment: <1mm (spiral search ensures this).
+- Angular misalignment: <2° (Tx/Ty feedback enforces this).
+- No abrupt movements: smooth transitions between states.
+- Emergency stop: if torque spikes beyond 1.5 Nm, halt immediately.
+- Tool bit alignment: ensure no skew during insertion (Tx/Ty <0.1 Nm).

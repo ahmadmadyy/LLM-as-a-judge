@@ -1,0 +1,19 @@
+=== EVAL METADATA ===
+Judge LLM    : llama3
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run3
+Eval run     : 1
+
+=== EVALUATION ===
+I'm happy to help you with that! However, I need more information about the robot's performance and task details to provide a comprehensive evaluation.
+
+Could you please provide me with the following:
+
+1. The input parameters (JSON) describing the robotic manipulation task.
+2. The output JSON containing the joint angles recorded at each timestep from task start to end.
+3. Any additional information about the task, such as obstacles, spatial relationships, and constraints.
+
+Once I have this information, I can help you evaluate the reasoning quality, trajectory quality, and alignment of the robot's performance with its plan.
+
+Please provide the necessary details, and I'll get started on evaluating your robotic manipulation task!

@@ -1,0 +1,23 @@
+You are planning a UR5e manipulation skill: insert an M4 screw into a threaded hole and tighten it to a target torque using a simple screwdriver bit mounted on the gripper.
+
+Context:
+- Screw hole pose in base frame: position (0.55, -0.10, 0.12) m, orientation: yaw=90°, pitch=0°, roll=0° (hole axis is +z of the hole frame).
+- The screw is already held by the tool bit; assume screw tip is aligned with tool axis.
+- The surface normal is aligned with the hole axis (vertical).
+- Tolerances: lateral misalignment up to 1.0 mm; angular misalignment up to 2°.
+
+Control capabilities:
+- You can command either position control OR a simple hybrid strategy: position in x,y and force in z (downward).
+- You can read: (a) wrist force/torque (Fz, Tx, Ty), (b) joint torques, (c) tool rotation angle.
+- Max allowed downward force: 20 N.
+- Target tightening torque: 0.9 Nm (stop at 0.9 ± 0.05 Nm).
+- If cross-threading is detected (torque rises > 0.4 Nm within first 30° of rotation), you must stop, retract 5 mm, and retry with a small spiral search in x,y (radius up to 1 mm).
+
+Task:
+Design a full insertion + tightening procedure including:
+1) Approach and alignment strategy (including any search).
+2) Contact detection and transition conditions between phases.
+3) Cross-thread detection logic with thresholds.
+4) A short pseudo-code state machine (states + transitions).
+5) A final checklist of safety constraints.
+Return it in a clear, numbered format.

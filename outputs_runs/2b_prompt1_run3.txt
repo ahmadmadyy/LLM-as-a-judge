@@ -1,0 +1,129 @@
+=== RESPONSE ===
+```json
+{
+  "plan": [
+    {
+      "goal": "Approach the vial from above to initiate a top-down grasp.",
+      "action": "Move the gripper to (0.42, 0.16, 0.03) to align with the vial.",
+      "checks": [
+        "Verify the gripper is positioned above the vial without colliding with the tray or the acrylic wall.",
+        "Ensure the gripper's orientation matches the vial's yaw (35°) to avoid rotation errors."
+      ],
+      "signals": [
+        "Monitor z-axis position to confirm the gripper is within 0.10 m/s of the tray.",
+        "Detect any early contact with the vial; if detected, adjust by moving +2 cm laterally."
+      ]
+    },
+    {
+      "goal": "Initiate a gentle top-down grasp on the vial.",
+      "action": "Close the gripper to secure the vial while maintaining contact.",
+      "checks": [
+        "Confirm the gripper has contacted the vial without crushing it.",
+        "Ensure the vial remains stable during the closure."
+      ],
+      "signals": [
+        "Monitor the gripper's closure force; avoid exceeding 10% of the vial's weight.",
+        "Detect any slip during the closure; if detected, retry with a +10% grip increase."
+      ]
+    },
+    {
+      "goal": "Lift the vial vertically to clear the tray.",
+      "action": "Raise the gripper to a safe height above the tray (≥0.08 m z-position).",
+      "checks": [
+        "Confirm the vial is fully脱离 (released) from the tray.",
+        "Ensure the gripper maintains a stable upward motion without oscillation."
+      ],
+      "signals": [
+        "Monitor the gripper's z-axis velocity; ensure it stays ≤0.10 m/s.",
+        "Detect any contact between the gripper and the tray; if detected, abort and retry."
+      ]
+    },
+    {
+      "goal": "Transit the vial to the foam slot location.",
+      "action": "Move the gripper toward the foam slot at (0.30, -0.20, 0.08).",
+      "checks": [
+        "Verify the path avoids the tall obstacle box (x ∈ [0.35, 0.40]).",
+        "Ensure the gripper's trajectory is smooth and avoids collisions."
+      ],
+      "signals": [
+        "Monitor the gripper's position relative to the tray and foam slot.",
+        "Detect any deviation from the planned path; correct if necessary."
+      ]
+    },
+    {
+      "goal": "Place the vial into the foam slot.",
+      "action": "Lower the gripper to the foam slot (z ≈ 0.08 m).",
+      "checks": [
+        "Confirm the foam slot is empty and ready to receive the vial.",
+        "Ensure the vial is fully released and stabilized in the foam slot."
+      ],
+      "signals": [
+        "Monitor the gripper's z-axis position to ensure it reaches the foam slot.",
+        "Detect any instability or misplacement; adjust accordingly."
+      ]
+    },
+    {
+      "goal": "Retreat the gripper after successful placement.",
+      "action": "Move the gripper away from the foam slot to a safe position.",
+      "checks": [
+        "Verify the foam slot is correctly occupied by the vial.",
+        "Ensure the gripper is not obstructing the workspace."
+      ],
+      "signals": [
+        "Monitor the gripper's movement to confirm it has cleared the foam slot.",
+        "Detect any residual contact with the vial; abort and retry if necessary."
+      ]
+    }
+  ],
+  "failure_branches": [
+    {
+      "condition": "Early contact detected during approach (before reaching the pre-grasp offset).",
+      "action": "Retract the gripper by +2 cm laterally and retry the approach.",
+      "details": "Adjust lateral offset to (0.42, 0.16, 0.03) + (0.02, 0, 0)",
+      "constraints": [
+        "Maintain the same approach strategy.",
+        "Ensure the gripper avoids the acrylic wall and tray."
+      ]
+    },
+    {
+      "condition": "Gripper slips during the grasp or lift.",
+      "action": "Retry the grasp with a +10% grip increase.",
+      "details": "Increase gripper closure to 1.1 × original force.",
+      "constraints": [
+        "Use the same approach strategy.",
+        "Ensure the gripper does not crush the vial.",
+        "Retry within the speed constraint (<0.10 m/s)."
+      ]
+    },
+    {
+      "condition": "Failed transit or misplacement during the delivery.",
+      "action": "Abort and retry the transit to the foam slot.",
+      "details": "Adjust the gripper's path to avoid obstacles.",
+      "constraints": [
+        "Ensure the path avoids the tall obstacle box.",
+        "Maintain the same approach strategy.",
+        "Retry within the speed constraint (<0.10 m/s)."
+      ]
+    },
+    {
+      "condition": "Incomplete or unstable placement in the foam slot.",
+      "action": "Abort and retry the placement.",
+      "details": "Ensure the vial is fully released and stabilized.",
+      "constraints": [
+        "Verify the foam slot is correctly occupied.",
+        "Ensure the vial is not crushed.",
+        "Retry within the speed constraint (<0.10 m/s)."
+      ]
+    },
+    {
+      "condition": "Unexpected gripper motion or instability.",
+      "action": "Abort and retry the entire task.",
+      "details": "Reset the gripper to its initial position.",
+      "constraints": [
+        "Ensure the gripper is reset to avoid residual errors.",
+        "Retry within the speed constraint (<0.10 m/s)."
+      ]
+    }
+  ]
+}
+```

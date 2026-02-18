@@ -1,0 +1,39 @@
+=== RESPONSE ===
+1) Approach and Alignment Strategy:
+   a. Move the UR5e arm to the screw hole position (0.55, -0.10, 0.12) m using position control.
+   b. Perform a lateral alignment check: if misalignment exceeds 1.0 mm, adjust x/y position with a spiral search (radius up to 1 mm).
+   c. Align the tool bit axis with the hole's +z axis (yaw=90°, pitch=0°). Verify angular alignment within 2° tolerance.
+
+2) Contact Detection and Transition Conditions:
+   a. Lower the tool bit into the hole while monitoring Fz (downward force).
+   b. Transition to insertion phase when Fz exceeds 5 N (indicating contact).
+   c. Transition to tightening phase when the tool bit is fully seated (Fz stabilizes and no further insertion is needed).
+
+3) Cross-thread Detection Logic:
+   a. Monitor torque (Tx) during the first 30° of rotation.
+   b. If torque rises above 0.4 Nm within this range, trigger cross-thread detection.
+   c. Upon detection, retract the tool 5 mm upward, perform a spiral search in x/y (radius 1 mm), and retry insertion.
+
+4) Pseudo-code State Machine:
+   state = "Approach"
+   while state != "Done":
+       if state == "Approach":
+           move to hole position (0.55, -0.10, 0.12) m
+           check alignment (x/y, angular)
+           if misalignment > 1.0 mm or angle > 2°: adjust with spiral search
+           state = "Insertion"
+       if state == "Insertion":
+           lower tool bit while monitoring Fz
+           if Fz > 5 N: contact detected, state = "Tightening"
+       if state == "Tightening":
+           rotate tool bit while monitoring Tx
+           if Tx > 0.4 Nm within first 30°: retract 5 mm, spiral search, retry insertion
+           if Tx reaches 0.9 ± 0.05 Nm: stop, state = "Done"
+
+5) Safety Constraints Checklist:
+   - Max downward force (Fz) capped at 20 N.
+   - Torque limit (Tx) set to 0.9 ± 0.05 Nm.
+   - Cross-thread detection threshold (Tx > 0.4 Nm) enforced.
+   - Spiral search radius limited to 1 mm.
+   - Retraction distance fixed at 5 mm.
+   - Surface normal alignment maintained (vertical).

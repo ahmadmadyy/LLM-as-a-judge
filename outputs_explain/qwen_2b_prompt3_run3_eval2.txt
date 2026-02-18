@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run3
+Eval run     : 2
+
+=== EVALUATION ===
+```

@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run1
+Eval run     : 1
+
+=== EVALUATION ===
+The overall_ score can be computed as the weighted average of each critical failure and suggestion, where a higher weight factor will contribute more to the final score.

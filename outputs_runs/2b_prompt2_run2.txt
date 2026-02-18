@@ -1,0 +1,58 @@
+=== RESPONSE ===
+1) Approach and Alignment Strategy:
+   - Approach the threaded hole from the front (+z direction) using position control.
+   - Align the gripper's tool bit along the hole axis (+z) to ensure proper threading.
+   - Use a hybrid strategy with downward force (≤20 N) to initiate contact.
+   - Perform a radial search if lateral misalignment exceeds 1 mm or angular deviation >2°.
+
+2) Contact Detection and Transition Conditions:
+   - Detect contact when the gripper's tool bit penetrates the screw thread.
+   - Transition to torque application once contact is confirmed.
+   - Adjust position iteratively if misalignment exceeds tolerances.
+
+3) Cross-Threading Detection Logic:
+   - Monitor torque rise (>0.4 Nm) within the first 30° of rotation.
+   - Trigger a retraction (−5 mm) and retry spiral search if cross-threading is detected.
+
+4) State Machine:
+   ```plaintext
+   INITIALIZE:
+     - Set target torque to 0.9 ± 0.05 Nm.
+     - Enable position/torque control modes.
+     - Disable joint torque feedback to simplify control.
+
+   APPROACH:
+     - Command position to (0.55, -0.10, 0.12) m.
+     - Apply downward force ≤20 N.
+     - Detect contact via tool bit penetration.
+
+   ALIGN:
+     - Verify alignment via torque feedback.
+     - Adjust orientation if angular deviation >2°.
+
+   INSERT:
+     - Apply torque to tighten screw.
+     - Monitor torque rise; abort if >0.4 Nm.
+
+   RETRY:
+     - Abort, retract 5 mm, and retry spiral search.
+   ```
+
+5) Checklist:
+   - Ensure gripper is securely attached to the tool bit.
+   - Verify torque target (0.9 Nm) is within ±0.05 Nm.
+   - Prevent exceeding max downward force (≤20 N).
+   - Detect and abort cross-threading (>0.4 Nm).
+   - Maintain lateral/angular tolerances (<1 mm, <2°).
+   - Confirm successful insertion and torque application.
+   - Validate no joint torque feedback during control.
+   - Ensure gripper remains stable during insertion.
+   - Avoid collisions with the base or surrounding objects.
+   - Confirm target torque is reached before stopping.
+   - Validate alignment and insertion before final torque application.
+   - Abort if misalignment exceeds tolerances during insertion.
+   - Retract safely if cross-threading occurs.
+   - Disable joint torque feedback after successful torque application.
+   - Verify no residual force/torque after insertion.
+   - Confirm safe termination of task.
+   ```

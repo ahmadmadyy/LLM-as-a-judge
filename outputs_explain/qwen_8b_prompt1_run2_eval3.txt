@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run2
+Eval run     : 3
+
+=== EVALUATION ===
+Based on the provided input, the output for each dimension is provided. The overall_ score is computed as the weighted average of Goal Achievement and Consistency.

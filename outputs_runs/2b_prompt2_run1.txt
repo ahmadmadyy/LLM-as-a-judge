@@ -1,0 +1,38 @@
+=== RESPONSE ===
+1) Approach and Alignment Strategy:
+   - Position the gripper at (0.55, -0.10, 0.12) m to align with the screw hole.
+   - Use hybrid control: set x,y to the screw hole pose and apply downward force in z-axis to initiate insertion.
+   - Adjust for angular misalignment (<2°) and lateral misalignment (<1 mm) using feedback from joint torques and tool rotation angle.
+
+2) Contact Detection and Transition Conditions:
+   - Detect contact when the gripper's tool bit touches the screw tip.
+   - Transition from approach to insertion when the gripper applies sufficient downward force (~20 N) and the screw begins to engage the threaded hole.
+
+3) Cross-Threading Detection Logic:
+   - Monitor torque rise (>0.4 Nm) within the first 30° of rotation.
+   - Trigger retry: retract 5 mm, recalibrate position, and retry spiral search in x,y.
+
+4) State Machine:
+```
+State Machine States:
+   - INIT: Start state.
+   - APPROACH: Move to target pose, apply downward force.
+   - INSERTION: Engage screw, apply torque.
+   - TRELLIS_SEARCH: Spiral search if cross-thread detected.
+   - RETRY_INSERTION: Retry insertion after spiral search.
+   - COMPLETE: Finalize torque to 0.9±0.05 Nm.
+```
+
+Transitions:
+   - INIT → APPROACH: Set x,y,z and apply downward force.
+   - APPROACH → INSERTION: Apply torque to engage screw.
+   - INSERTION → TRELLIS_SEARCH: Detect torque rise (>0.4 Nm).
+   - TRELLIS_SEARCH → RETRY_INSERTION: Retract and retry.
+   - RETRY_INSERTION → COMPLETE: Finalize torque.
+
+5) Checklist:
+   - Ensure gripper is within max force (≤20 N).
+   - Confirm torque reaches target (0.9±0.05 Nm).
+   - Validate alignment (<1 mm lateral, <2° angular).
+   - Avoid cross-threading during insertion.
+   - Maintain tool stability throughout the process.

@@ -1,0 +1,14 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run1
+Eval run     : 2
+
+=== EVALUATION ===
+I'm sorry, but I need more information in order to compute the overall score. Could you please provide me with the following details:
+
+  * The step-by-step approach for placing the vial into the foam slot.
+  * The safety measures taken during the placement process.
+
+With these details, I will be able to compute the overall score based on the weighted average of the individual scores for each critical failure and suggestion.

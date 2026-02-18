@@ -1,0 +1,17 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run2
+Eval run     : 1
+
+=== EVALUATION ===
+Overall score: 2.75 (weighted average)
+
+Critical failures:
+1. The preposition "to" is used for the purpose of indicating a relationship between two entities.
+2. The preposition "to" is used for the purpose of indicating a relationship between two entities.
+
+Suggestions:
+
+1. The preposition "to" is used for the purpose of indicating a relationship between two entities.

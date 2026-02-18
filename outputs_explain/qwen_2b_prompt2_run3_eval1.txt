@@ -1,0 +1,21 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run3
+Eval run     : 1
+
+=== EVALUATION ===
+The overall score is calculated as follows:
+
+Goal Achievement: (50% of the total dimension points) / (1 + consistency + plan_coherence + smoothness + safety_awareness + efficiency + spatial_awareness)) = 4.733333
+
+Consistency: (50% of the total dimension points) / (2 + plan_coherence + smoothness + safety_awareness + efficiency + spatial_awareness))) = 1.866666
+
+Plan Coherence: (50% of the total dimension points) / (3 + consistency + smoothness + safety_awareness + efficiency + spatial_awareness))) = 0.444444
+
+Smoothness: (50% of the total dimension points) / (4 + consistency + smoothness + safety_awareness + efficiency + spatial_awareness))) = 0.222222
+
+Safety Awareness: (50% of the total dimension points) / (5 + consistency + smoothness + safety_awareness + efficiency + spatial_awareness))) = 0.111111
+
+Efficiency: (50% of the total dimension points) / (6 + consistency + smoothness + safety_awareness + efficiency + spatial_awareness))) = 0.0833333

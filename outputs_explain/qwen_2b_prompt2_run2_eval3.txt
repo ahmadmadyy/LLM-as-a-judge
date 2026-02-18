@@ -1,0 +1,23 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run2
+Eval run     : 3
+
+=== EVALUATION ===
+The task description contains a list of dimensions that need to be evaluated. Here are the evaluation rubric and outputs in JSON format:
+
+Evaluation Rubric:
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The robot appears to have a good understanding of object positions and spatial relationships."},  "plan_coherence":  {"score": 5,  "justification":  "The robot appears to have a good understanding of plan coherence, including the logical order of steps and their physical feasibility."},  "safety_awareness":  {"score": 5,  "justification":  "The robot appears to have a good understanding of safety awareness, including collision avoidance, joint limits, gripper constraints, and other relevant safety measures."},  "goal_achievement":  {"score": 4,  "justification":  "The robot appears to have achieved most of the specified goals. However, there are still some areas that require further improvement."}},"
+   "consistency":  {"score": 5,  "justification":  "The robot appears to have a good understanding of consistency, including the logical order of steps and their physical feasibility."}},"
+   "plan_coherence":  {"score": 5,  "justification":  "The robot appears to have a good understanding of plan coherence, including the logical order of steps and their physical feasibility."}},"
+   "safety_awareness":  {"score": 5,  "justification":  "The robot appears to have a good understanding of safety awareness, including collision avoidance, joint limits, gripper constraints, and other relevant safety measures."}},"
+   "goal_achievement":  {"score": 4,  "justification":  "The robot appears to have achieved most of the specified goals. However, there are still some areas that require further improvement."}}}
+```
+
+Output in JSON format:
+```json
+{
+   "task_description":  "<text> Task Description goes here </text>",  "plan":  {"steps":  [{"step_name": "Step 1", "position": [0.5, -0.3], "rotation_angle_degrees": [22.5], "torque_nNm": [0.65]

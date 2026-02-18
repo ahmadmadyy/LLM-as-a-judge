@@ -1,0 +1,11 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run3
+Eval run     : 2
+
+=== EVALUATION ===
+, then, or the, and, it
+
+, the Thise  Thef.

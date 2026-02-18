@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt1
+Cosmos run   : run2
+Eval run     : 3
+
+=== EVALUATION ===
+Note that the values for Goal Achievement, Consistency, Plan Coherence, Smoothness, Safety Awareness, Efficiency, and Spatial Awareness have not been provided in the question. Therefore, these values cannot be computed according to the given information.

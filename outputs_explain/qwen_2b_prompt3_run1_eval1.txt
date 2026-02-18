@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 1
+
+=== EVALUATION ===
+I'm sorry, but I cannot evaluate this task because it is not clear what task needs to be evaluated. Can you please provide more information about the task?

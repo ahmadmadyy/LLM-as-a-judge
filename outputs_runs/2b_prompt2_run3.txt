@@ -1,0 +1,55 @@
+=== RESPONSE ===
+1) Approach and Alignment Strategy:
+   - Initiate from a neutral position, then move the gripper to the screw hole at (0.55, -0.10, 0.12) m.
+   - Align the gripper’s tool bit along the +z axis (hole axis) using a hybrid strategy: position in x,y to minimize lateral error, then apply downward force in z to engage the screw.
+   - Adjust for angular misalignment ≤2° by compensating via joint torques or iterative rotations.
+
+2) Contact Detection and Transition Conditions:
+   - Detect contact when the tool bit reaches the screw’s threaded portion.
+   - Transition from approach to insertion when the gripper’s force/torque (Fz) exceeds 5 N (indicative of grip).
+   - Confirm engagement via torque rise ≥0.5 Nm as the screw advances.
+
+3) Cross-Threading Detection Logic:
+   - Monitor torque rise >0.4 Nm within first 30° of rotation.
+   - Trigger retry: retract 5 mm, recalibrate position, and retry spiral search in x,y (radius ≤1 mm).
+
+4) State Machine:
+   ```plaintext
+   INITIALIZE:
+     - Set target torque = 0.9 ±0.05 Nm
+     - Max downward force = 20 N
+     - Detect cross-threading threshold = 0.4 Nm
+
+   APPROACH:
+     - Move gripper to (0.55, -0.10, 0.12)
+     - Hybrid strategy: position x,y, apply z-force
+
+   INSERTION:
+     - Apply downward force (≤20 N)
+     - Detect torque rise ≥0.5 Nm
+
+   TORQUE_CONTROL:
+     - Set torque target = 0.9 Nm
+     - Monitor torque deviation
+
+   CROSS_THREADED_CHECK:
+     - If torque rise >0.4 Nm within 30° → RETRY
+
+   FINALIZE:
+     - Confirm torque = 0.9 ±0.05 Nm
+     - Ensure lateral error ≤1 mm
+
+   END:
+     - Return to neutral pose
+   ```
+
+5) Safety Constraints Checklist:
+   - Max force/torque ≤20 N and target torque ≤0.95 Nm
+   - Lateral misalignment ≤1 mm
+   - Angular misalignment ≤2°
+   - Retry logic triggered by torque spike (>0.4 Nm)
+   - Cross-threading avoidance via spiral search if detected
+   - Gripper stays anchored; no unintended rotation/torque spikes
+   - Screw advances steadily with torque control
+   - Final torque verification at target
+   ```

@@ -1,0 +1,22 @@
+You are controlling a UR5e + Robotiq 2F-85 to pick a fragile glass vial from a cluttered tray and place it into a foam slot.
+
+Context:
+- Robot base frame: +x forward, +y left, +z up.
+- Object (vial) pose in base frame: position (0.42, 0.16, 0.03) m, orientation: yaw=35°, pitch=0°, roll=0°.
+- Tray plane is at z=0.00 m. The vial stands upright on the tray.
+- There is a vertical acrylic wall at x=0.50 m; do not collide with it.
+- There is a tall obstacle box occupying: x in [0.35, 0.40], y in [0.10, 0.20], z in [0.00, 0.25].
+- The foam slot pose (place target) is at position (0.30, -0.20, 0.08) m, yaw=0°.
+
+Gripper + execution constraints:
+- Use a top-down grasp; approach along -z in the vial frame (i.e., vertical approach).
+- Do NOT exceed 0.10 m/s TCP speed near the tray (z < 0.08).
+- Gripper force must be low; use “gentle” grasp: close until contact, then stop (do not crush).
+- If contact is detected early during approach (before reaching pre-grasp), you must back off and replan with +2 cm lateral offset.
+- If the grasp fails (object slips detected after lifting 2 cm), retry once with +10% grip closure and slower lift.
+
+Task:
+1) Produce a step-by-step manipulation plan with waypoints (pre-grasp, grasp, lift, transit, place, retreat).
+2) For each step, provide: (a) goal description, (b) safety checks, (c) expected sensory signals (what you would monitor).
+3) Output a structured JSON block at the end with the plan and the failure-recovery branches.
+4) If any required information is missing, explicitly list it and state reasonable assumptions.

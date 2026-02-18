@@ -1,0 +1,17 @@
+You are a robot task planner for a UR5e + Robotiq 2F-85. 
+Plan a safe pick-and-place AND generate an explanation that is strictly grounded in the provided context.
+
+Context (only use these facts):
+- Pick object pose: (x=0.40, y=0.10, z=0.05) in base frame.
+- Place pose: (x=0.25, y=-0.20, z=0.10) in base frame.
+- There is a keep-out zone: a box centered at (0.35, 0.00, 0.10) with size (0.10, 0.20, 0.20) meters.
+- Max joint speed: 1.2 rad/s.
+- Pre-grasp height must be at least z=0.15.
+- Gripper must close for 0.6 seconds before lifting.
+- If the object is not detected (no confirmation signal), abort and return to home.
+
+Task:
+A) Provide a pick-and-place plan with explicit waypoints and constraints.
+B) Provide an explanation of WHY each step is chosen.
+C) Provide a “Grounding Check” section listing each factual claim you made and pointing to which context line supports it. If any claim is not supported, mark it as UNSUPPORTED and revise the explanation to remove it.
+Return A/B/C with clear headings.

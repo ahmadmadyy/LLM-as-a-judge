@@ -1,0 +1,11 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt1
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+```json
+{
+   "spatial_awareness":  {"score": 4.0, "justification":  "The robot appears to approach from above."}}}, { " " "plan coherence" " " }, { " " "conistency" " " }, { " " "smoothness" " " }, { " " "efficiency" " " }, { " " "spatial awareness" " " } ], { " " "goal achievement" " " }: [ 0.5  # percentage of total tasks that are accomplished successfully

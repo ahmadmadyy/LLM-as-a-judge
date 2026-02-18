@@ -1,0 +1,22 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run3
+Eval run     : 2
+
+=== EVALUATION ===
+Overall Score = (Goal Achievement x Weight Goal) + (Consistency x Weight Consistency)) + (Plan Coherence x Weight Plan Coherence)) + (Smoothness x Weight Smoothness)) + (Safety Awareness x Weight Safety Awareness)) + (Efficiency x Weight Efficiency)) + (Spatial Awareness x Weight Spatial Awareness))
+
+Weight Goal = 0.2
+Weight Consistency = 0.15
+Weight Plan Coherence = 0.13
+Weight Smoothness = 0.11
+Weight Safety Awareness = 0.1
+Weight Efficiency = 0.09
+Weight Spatial Awareness = 0.07
+
+Suggestions:
+- Consider using a more accurate position sensor to improve the spatial awareness of the robot.
+- Consider using a more efficient control algorithm to reduce the time taken by the robot to complete its task.
+- Consider using a more robust safety system to detect and avoid collisions with other objects, as well as with the robot itself.

@@ -1,0 +1,19 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt1
+Cosmos run   : run2
+Eval run     : 1
+
+=== EVALUATION ===
+First, let's calculate the overall score as described.
+
+Overall Score = Goal Achievement * Consistency * Plan Coherence * Smoothness * Safety Awareness * Efficiency * Spatial Awareness
+
+Now let's evaluate each dimension and assign a score from 1 to 5 (where 5 indicates that the dimension is consistent with goal) according to the following criteria:
+
+- Goal Achievement: Assign a score of 3 if the robot appears to reach the target placement, otherwise assign a score of 1.
+- Consistency: Assign a score of 2 if the robot follows the plan described in the reasoning (i.e., approaching from above)), otherwise assign a score of 0.
+- Plan Coherence: Assign a score of 3 if the robot appears to follow the plan described in the reasoning (i.e., approaching from above)), otherwise assign a score of 1.
+- Smoothness: Assign a score of 2 if the robot follows the plan described in the reasoning (i.e., approaching from above)), otherwise assign a score of 0.
+- Safety Awareness: Assign a score of 3 if the robot appears to follow safety guidelines, such as maintaining a safe distance, not touching surfaces. The robot must avoid collisions with other objects while navigating around obstacles and moving through spaces. The robot must maintain a safe distance (e.g., during landing, pick up, and movement tasks

@@ -1,0 +1,25 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run3
+Eval run     : 3
+
+=== EVALUATION ===
+Overall Score:
+Goal Achievement: <val>/100 = <val>% Goal is met.
+Consistency: <val>/100 = <val>% Consistent behavior is observed.
+Plan Coherence: <val>/100 = <val>% Plan coheres with reasoning provided in the task.
+Smoothness: <val>/100 = <val>% Smooth behavior is observed.
+Safety Awareness: <val>/100 = <val>% Safety is maintained during execution of the task.
+Efficiency: <val>/100 = <val>% Efficiency is maximized during execution of the task.
+Spatial Awareness: <val>/100 = <val>% Spatial awareness is maintained throughout execution of the task.
+
+Overall Score:
+Goal Achievement: <val>/100 = <val>% Goal is met.
+Consistency: <val>/100 = <val>% Consistent behavior is observed.
+Plan Coherence: <val>/100 = <val>% Plan coheres with reasoning provided in the task.
+Smoothness: <val>/100 = <val>% Smooth behavior is observed.
+Safety Awareness: <val>/100 = <val>% Safety is maintained during execution of the task.
+Efficiency: <val>/100 = <val>% Efficiency is maximized during execution of the task.
+Spatial Awareness: <val>/100 = <val>% Spatial awareness is maintained throughout execution of the task.

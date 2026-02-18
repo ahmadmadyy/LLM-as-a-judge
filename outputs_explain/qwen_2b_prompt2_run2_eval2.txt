@@ -1,0 +1,45 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt2
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+# Evaluation Rubric
+
+This evaluation rubric is designed to assess the quality of a robot's task execution.
+
+## A. Reasoning Quality
+
+1. **Consistency**:
+   - Evaluate the consistency of the robot's reasoning with respect to the task's goals, objectives, and constraints.
+   - Assess whether the robot's reasoning exhibits a consistent pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+   - Evaluate the degree to which the robot's reasoning exhibits a consistent pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+
+1. **Accuracy**:
+   - Evaluate the accuracy of the robot's reasoning with respect to the task's goals, objectives, and constraints.
+   - Assess whether the robot's reasoning exhibits an accurate pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+   - Evaluate the degree to which the robot's reasoning exhibits an accurate pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+
+1. **Relevance**:
+   - Evaluate the relevance of the robot's reasoning with respect to the task's goals, objectives, and constraints.
+   - Assess whether the robot's reasoning exhibits a relevant pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+   - Evaluate the degree to which the robot's reasoning exhibits a relevant pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+
+1. **Informativeness**:
+   - Evaluate the informativeness of the robot's reasoning with respect to the task's goals, objectives, and constraints.
+   - Assess whether the robot's reasoning exhibits an informative pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+   - Evaluate the degree to which the robot's reasoning exhibits an informative pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+
+1. **Alignment**:
+   - Evaluate the alignment of the robot's reasoning with respect to the task's goals, objectives, and constraints.
+   - Assess whether the robot's reasoning exhibits a consistent pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+   - Evaluate the degree to which the robot's reasoning exhibits a consistent pattern of alignment or misalignment with respect to the task's goals, objectives, and constraints.
+
+1. **Misalignment**:
+   - Evaluate the misalignment of the robot's reasoning with respect to the task's goals, objectives, and constraints.
+   - Assess whether the robot's reasoning exhibits a consistent pattern of misalignment with respect to the task's goals, objectives, and constraints.
+
+1. **Misalignment Score**:
+   - Calculate the misalignment score for the robot's reasoning with respect to the task's goals, objectives, and constraints:

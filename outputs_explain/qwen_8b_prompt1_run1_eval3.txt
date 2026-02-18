@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+To compute the overall_score weighted average as described, you would need to calculate the weight for each dimension based on its importance in the task.

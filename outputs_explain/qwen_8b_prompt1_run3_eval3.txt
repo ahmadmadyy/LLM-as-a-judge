@@ -1,0 +1,18 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt1
+Cosmos run   : run3
+Eval run     : 3
+
+=== EVALUATION ===
+the
+
+, the
+m
+.
+
+Then, then
+
+The.
+   Then.

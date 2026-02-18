@@ -1,0 +1,89 @@
+=== RESPONSE ===
+```json
+{
+  "plan": [
+    {
+      "goal": "Approach the vial from above along the -z axis.",
+      "actions": [
+        "Move the TCP to the pre-grasp position (-0.03, 0.03, -0.01)",
+        "Verify no collision with the acrylic wall (x=0.50)",
+        "Monitor TCP speed (< 0.10 m/s) during descent"
+      ],
+      "constraints": {
+        "collision": [
+          "Ensure TCP does not penetrate the acrylic wall at x=0.50",
+          "Avoid collision with the tall obstacle box at [0.35, 0.40]"
+        ],
+        "speed_limit": "< 0.10 m/s",
+        "safety_check": "Confirm TCP is aligned vertically (-z axis) and maintains clearance"
+      }
+    },
+    {
+      "goal": "Execute a gentle downward grasp on the vial.",
+      "actions": [
+        "Lower TCP to within 2 cm of the vial",
+        "Confirm no premature contact (object not disturbed)",
+        "Adjust TCP position if contact occurs early"
+      ],
+      "constraints": {
+        "contact": [
+          "Delay TCP until object is fully contacted",
+          "Avoid crushing the vial; use low-force closure"
+        ],
+        "recovery": "Retry grasp if contact detected before reaching the pre-grasp offset"
+      }
+    },
+    {
+      "goal": "Retract TCP vertically after successful contact.",
+      "actions": [
+        "Activate gripper to secure the vial",
+        "Begin upward movement with TCP velocity capped at 0.10 m/s",
+        "Ensure vial remains upright during transit"
+      ],
+      "constraints": {
+        "force_control": "Maintain gentle grip; avoid crushing",
+        "velocity_limit": "TCP velocity ≤ 0.10 m/s",
+        "fallback": "Abort and retry grasp if object slips"
+      }
+    },
+    {
+      "goal": "Transfer the vial to the foam slot.",
+      "actions": [
+        "Align TCP with the foam slot at (0.30, -0.20, 0.08)",
+        "Execute precise placement while monitoring TCP trajectory"
+      ],
+      "constraints": {
+        "placement_accuracy": "Achieve sub-centimeter precision in TCP position",
+        "trajectory_check": "Verify TCP does not overshoot the foam slot"
+      }
+    },
+    {
+      "goal": "Withdraw TCP from the foam slot after placement.",
+      "actions": [
+        "Retract TCP to a safe distance from the foam slot",
+        "Abort and retry if TCP collides with the vial"
+      ],
+      "constraints": {
+        "collision_prevention": "Ensure TCP avoids contact with the vial during retreat",
+        "fallback": "Retry withdrawal if collision detected"
+      }
+    }
+  ],
+  "failure_branches": [
+    {
+      "condition": "Premature contact detected during approach",
+      "actions": [
+        "Adjust TCP position by +2 cm laterally",
+        "Retry grasp with updated TCP offset"
+      ]
+    },
+    {
+      "condition": "Object slips after initial grasp",
+      "actions": [
+        "Abort and retry grasp with increased grip force (+10%)",
+        "Reduce TCP velocity to prevent slippage"
+      ]
+    }
+  ]
+}
+```

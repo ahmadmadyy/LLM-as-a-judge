@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run3
+Eval run     : 3
+
+=== EVALUATION ===
+- Step 1: Place the robot arm’s gripper arm and object pick-and-place (5)

@@ -1,0 +1,14 @@
+=== EVAL METADATA ===
+Judge LLM    : llama3
+Cosmos model : 2b
+Prompt       : prompt1
+Cosmos run   : run1
+Eval run     : 1
+
+=== EVALUATION ===
+Evaluation Results:
+
+{
+  "spatial_awareness": {"score": 5, "justification": "The reasoning correctly identifies the object position, obstacles, and spatial relationships."},
+  "plan_coherence": {"score": 4, "justification": "The plan is mostly logical and physically feasible, but it could be improved by adding more specific constraints for gripper closure and TCP speed."},
+  "safety_awareness": {"score": 5, "justification": "The reasoning accounts for collision avoidance, joint limits, and gripper constraints, demonstrating a high level of safety awareness."},

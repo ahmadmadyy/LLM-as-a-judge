@@ -1,0 +1,53 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 2
+
+=== EVALUATION ===
+First, we need to calculate the individual scores for each dimension.
+
+1. Goal Achievement:
+   Score = <score>
+   Justification = <justification>
+
+2. Consistency:
+   Score = <score>
+   Justification = <justification>
+
+3. Plan Coherence:
+   Score = <score>
+   Justification = <justification>
+
+4. Smoothness:
+   Score = <score>
+   Justification = <justification>
+
+5. Safety Awareness:
+   Score = <score>
+   Justification = <justification>
+
+6. Efficiency:
+   Score = <score>
+   Justification = <justification>
+
+7. Spatial Awareness:
+   Score = <score>
+   Justification = <justification>
+
+Now we need to calculate the overall score as the weighted average:
+
+- Goal Achievement: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+- Consistency: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+- Plan Coherence: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+- Smoothness: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+- Safety Awareness: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+- Efficiency: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+- Spatial Awareness: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
+
+Finally, we can calculate the overall score as the weighted average:
+
+Overall Score = Weighted Average Score
+
+And that's it!

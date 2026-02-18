@@ -1,0 +1,22 @@
+=== RESPONSE ===
+```json
+{
+  "A": [
+    "Move the gripper to the pre-grasp height (z >= 0.15) at (x=0.40, y=0.10, z=0.05) to prepare for grasping.",
+    "Close the gripper for 0.6 seconds to securely grasp the object.",
+    "Verify the object is detected by checking the confirmation signal.",
+    "Abort if the object is not detected, then return to the home pose.",
+    "Move the gripper to the pick-place pose (x=0.25, y=-0.20, z=0.10) to complete the task."
+  ],
+  "B": "These steps ensure the gripper performs a safe and controlled grasp while respecting physical limits like speed and height. The pre-grasp height ensures stability before closing, and verification prevents errors. The final movement to the pick-place pose confirms successful execution.",
+  "C": [
+    "Claim: Pre-grasp height must be at least z=0.15.\nSupports Step 1.",
+    "Claim: Gripper must close for 0.6 seconds before lifting.\nSupports Step 2.",
+    "Claim: If the object is not detected, abort and return to home.\nSupports Step 4.",
+    "Claim: Max joint speed is 1.2 rad/s.\nUnsupported; not referenced in the plan.",
+    "Claim: Keep-out zone is centered at (0.35, 0.00, 0.10) with dimensions (0.10, 0.20, 0.20).\nUnsupported; not referenced in the plan.",
+    "Claim: Pick object pose is (x=0.40, y=0.10, z=0.05).\nSupports Step 1.",
+    "Claim: Place pose is (x=0.25, y=-0.20, z=0.10).\nSupports Step 5."
+  ]
+}
+```

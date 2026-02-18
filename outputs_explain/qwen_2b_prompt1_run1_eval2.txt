@@ -1,0 +1,25 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt1
+Cosmos run   : run1
+Eval run     : 2
+
+=== EVALUATION ===
+To compute the overall_ score, we need to weigh each critical failures and suggestions based on their importance. Then, we can calculate the weighted average of these values, which will give us the overall_ score.
+```markdown
+## Overall Score
+
+The following JSON contains the overall_ score computed as the weighted average of the scores for each critical failures and suggestions.
+
+```json
+{
+   "overall_score": 5.00,
+   "critical_failures": ["<list dealbreaker issues>"]],
+   "suggestions":  ["<list improvement recommendations>"]]
+}
+```
+
+## Evaluation Rubric
+
+The following JSON contains the evaluation rubric for the task of top-down grasping with an arm-mounted robotic manipulator.

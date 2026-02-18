@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+The provided JSON does not have the necessary information to compute the overall_ score as described. In order to proceed with the evaluation, additional information regarding the robot's capabilities and the environment in which it operates is required.

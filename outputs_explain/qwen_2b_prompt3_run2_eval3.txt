@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run2
+Eval run     : 3
+
+=== EVALUATION ===
+Note that the provided values for each dimension are placeholders. You need to replace them with actual scores that you obtain after evaluating the reasoning and trajectory provided in the context.
