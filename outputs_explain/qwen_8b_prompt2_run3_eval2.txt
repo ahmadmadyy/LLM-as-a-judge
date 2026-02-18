@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run3
+Eval run     : 2
+
+=== EVALUATION ===
+I'm sorry, but I don't have access to the specific robot you mentioned. However, based on the tasks and requirements outlined for this particular robot, you would need to assess a variety of factors related to task execution, safety, and overall performance of the robot.

@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+The overall_ score is the weighted average of the scores for each critical failure and improvement suggestion. Without specific scores provided, it is not possible to calculate the overall_ score.

@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+Given the input for the task, it is unclear which exact robot manipulation task or scenario is being referred to. Therefore, it is not possible to accurately evaluate the reasoning quality and trajectory alignment of a specific robot manipulation task or scenario as it would require knowledge of that particular task or scenario.

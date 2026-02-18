@@ -1,0 +1,11 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run2
+Eval run     : 1
+
+=== EVALUATION ===
+The overall_ score is calculated as the weighted average of each critical failure and improvement recommendation.
+For example, if Goal Achievement has a value of 80%, Consistency has a value of 95%, Plan Coherence has a value of 90%, Smoothness has a value of 95%, Safety Awareness has a value of 90%, Efficiency has a value of 95%, Spatial Awareness has a value of 85%, the overall_ score is calculated as follows:
+(80% * 90% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95%

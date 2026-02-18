@@ -1,0 +1,20 @@
+=== EVAL METADATA ===
+Judge LLM    : mixtral
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+{
+    "spatial_awareness": {"score": 5, "justification": "The reasoning demonstrates correct identification of object positions and keep-out zone."},
+    "plan_coherence": {"score": 5, "justification": "The proposed steps are logically ordered, complete, and physically feasible."},
+    "safety_awareness": {"score": 5, "justification": "The reasoning accounts for collision avoidance, joint limits, and gripper constraints."},
+    "goal_achievement": {"score": N/A, "justification": "Trajectory is not provided for evaluation."},
+    "efficiency": {"score": N/A, "justification": "Trajectory is not provided for evaluation."},
+    "smoothness": {"score": N/A, "justification": "Trajectory is not provided for evaluation."},
+    "consistency": {"score": N/A, "justification": "Trajectory is not provided for evaluation."},
+    "overall_score": N/A,
+    "critical_failures": [],
+    "suggestions": []
+  }

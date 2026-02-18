@@ -1,0 +1,27 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 2
+
+=== EVALUATION ===
+Assuming you have provided the values for each dimension, we can compute the overall score using the following formula:
+Overall Score = (Goal Achievement * Weight Goal Achieve)) / Total Weight
+Where:
+- Overall Score is the weighted average of all dimensions.
+- Goal Achievement is the value for the "goal achievement" dimension. If you haven't provided a value for this dimension, it can be assumed to have a value of 1, representing excellent performance in this dimension.
+- Weight Goal Achieve is the weight assigned to the "goal achievement" dimension. If you haven't provided a value for this weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
+- Total Weight is the sum of weights assigned to all dimensions. If you haven't provided a value for this total weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
+
+Using these values, we can compute the overall score using the following formula:
+Overall Score = (Goal Achievement * Weight Goal Achieve)) / Total Weight
+Where:
+- Overall Score is the weighted average of all dimensions.
+- Goal Achievement is the value for the "goal achievement" dimension. If you haven't provided a value for this dimension, it can be assumed to have a value of 1, representing excellent performance in this dimension.
+- Weight Goal Achieve is the weight assigned to the "goal achievement" dimension. If you haven't provided a value for this weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
+- Total Weight is the sum of weights assigned to all dimensions. If you haven't provided a value for this total weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
+Overall Score = (Goal Achievement * Weight Goal Achieve)) / Total Weight
+Where:
+- Overall Score is the weighted average of all dimensions.
+- Goal Achievement is the value for the "goal achievement" dimension. If you haven't provided a value for this dimension, it can be assumed to have a value

@@ -1,0 +1,12 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run3
+Eval run     : 3
+
+=== EVALUATION ===
+To compute the overall_score, you would need to define weights for each dimension. Once you have defined the weights, you can calculate the overall_score as follows:
+
+```
+overall_score = (goal_achievement * weight_goal) + ((consistency * weight_consistency)) + ((plan_coherence * weight_plan_coherence})) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness))

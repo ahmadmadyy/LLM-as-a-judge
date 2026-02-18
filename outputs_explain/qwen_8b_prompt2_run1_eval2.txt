@@ -1,0 +1,21 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run1
+Eval run     : 2
+
+=== EVALUATION ===
+The overall_ score can be computed using the following formula:
+Overall_ Score = (Goal_ Achievement * Weight Goal) + (Consistency * Weight Consistency) + (Plan Coherence * Weight Plan Coherence)) + (Smoothness * Weight Smoothness)) + (Safety Awareness * Weight Safety Awareness)) + (Efficiency * Weight Efficiency)) + (Spatial Awareness * Weight Spatial Awareness))
+where:
+- Overall_ Score: the weighted average of all critical failures.
+- Goal_ Achievement: the percentage weightage given to goal achievement in calculating overall score.
+- Consistency: the percentage weightage given to consistency in calculating overall score.
+- Plan Coherence: the percentage weightage given to plan coherence in calculating overall score.
+- Smoothness: the percentage weightage given to smoothness in calculating overall score.
+- Safety Awareness: the percentage weightage given to safety awareness in calculating overall score.
+- Efficiency: the percentage weightage given to efficiency in calculating overall score.
+- Spatial Awareness: the percentage weightage given to spatial awareness in calculating overall score.
+
+In this example, we have provided a list of all critical failures. We can then use these critical failures to calculate the weighted average overall_score.

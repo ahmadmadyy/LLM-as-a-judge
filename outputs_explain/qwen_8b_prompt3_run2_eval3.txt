@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run2
+Eval run     : 3
+
+=== EVALUATION ===
+{ "overall_score": <float>, "critical_failures": ["<list any dealbreaker issues>"] }

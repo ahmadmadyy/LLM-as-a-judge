@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+I'm sorry, but I cannot provide the specific evaluation for this task. However, you can use the provided dimensions and justifications to create your own evaluation.

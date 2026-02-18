@@ -1,0 +1,28 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 1
+
+=== EVALUATION ===
+To compute the overall score as a weighted average, we need to define the weights and the values.
+
+For example, if we want to give more weight to goal achievement than to other dimensions, we can assign the following weights:
+
+- Goal Achievement: 0.3 
+- Consistency: 0.15 
+- Plan Coherence: 0.1 
+- Smoothness: 0.05 
+- Safety Awareness: 0.02 
+- Efficiency: 0.01 
+
+We then need to assign the values for each dimension:
+
+- Goal Achievement: 0.75
+- Consistency: 0.6
+- Plan Coherence: 0.45
+- Smoothness: 0.3
+- Safety Awareness: 0.25
+- Efficiency: 0.2
+- Spatial Awareness: 0.1

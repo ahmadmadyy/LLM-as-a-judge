@@ -1,0 +1,15 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run1
+Eval run     : 3
+
+=== EVALUATION ===
+Given the inputs and the provided formula to compute overall_score, you can follow these steps:
+
+1. Calculate the weighted average of Goal Achievement, Consistency, Plan Coherence, Smoothness, Safety Awareness, Efficiency, Spatial Awareness by multiplying each value with its corresponding weight (percentage) from the provided list. 
+Note: For instance, if the goal achievement is 50% and the other weights are also percentages, then you would multiply each value with its corresponding weight from the provided list to calculate the weighted average. 
+2. Return the overall score as calculated in step 1.
+For example, if the inputs and the provided formula to compute overall_score are as follows:
+Input: { "goal_achievement": 0.75, "consistency": 0.8, "plan_coherence": 0.9, "smoothness": 0.6, "safety_awareness": 0.9, "efficiency": 0.2, "smoothness": 0.6, "consistency": 0.8, "plan_coherence": 0.9, "smoothness": 0.6, "safety_awareness": 0.9, "efficiency": 0.2, "smoothness": 0

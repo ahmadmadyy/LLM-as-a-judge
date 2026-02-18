@@ -1,0 +1,11 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt2
+Cosmos run   : run3
+Eval run     : 1
+
+=== EVALUATION ===
+To compute the overall score, we will weight each category by its respective value. Here is the calculation:
+
+1. Goal Achievement: (0.5 * <val>%)) / (0.5 * <val>%)) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%))

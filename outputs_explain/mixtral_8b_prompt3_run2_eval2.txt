@@ -1,0 +1,20 @@
+=== EVAL METADATA ===
+Judge LLM    : mixtral
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run2
+Eval run     : 2
+
+=== EVALUATION ===
+{
+    "spatial_awareness": {"score": 5, "justification": "The reasoning correctly identifies the object position, keep-out zone location and size, and spatial relationships."},
+    "plan_coherence": {"score": 5, "justification": "The proposed steps are logically ordered and physically feasible, with no missing steps or contradictions."},
+    "safety_awareness": {"score": 4, "justification": "The reasoning accounts for collision avoidance, joint limits, and gripper constraints, but the home position is not explicitly defined in the context."},
+    "goal_achievement": {"score": N/A, "justification": "Joint trajectory data is missing from the input."},
+    "efficiency": {"score": N/A, "justification": "Joint trajectory data is missing from the input."},
+    "smoothness": {"score": N/A, "justification": "Joint trajectory data is missing from the input."},
+    "consistency": {"score": N/A, "justification": "Joint trajectory data is missing from the input."},
+    "overall_score": N/A,
+    "critical_failures": [],
+    "suggestions": ["Provide joint trajectory data to evaluate Trajectory Quality dimensions."]
+  }

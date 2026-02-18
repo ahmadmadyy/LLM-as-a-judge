@@ -1,0 +1,9 @@
+=== EVAL METADATA ===
+Judge LLM    : qwen
+Cosmos model : 8b
+Prompt       : prompt3
+Cosmos run   : run3
+Eval run     : 1
+
+=== EVALUATION ===
+To compute the overall_ score as the weighted average, we need to know the values of Goal Achievement, Consistency, Plan Coherence, Smoothness, Safety Awareness, Efficiency, Spatial Awareness. Without this information, it is not possible to evaluate the task and compute the overall_score.
