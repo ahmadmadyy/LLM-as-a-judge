@@ -6,4 +6,8 @@ Cosmos run   : run1
 Eval run     : 3
 
 === EVALUATION ===
-The overall_ score is the weighted average of the scores for each critical failure and improvement suggestion. Without specific scores provided, it is not possible to calculate the overall_ score.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning accurately identifies object positions, obstacles, and spatial relationships."}},{{"plan_coherence": {"score": 4.2, "justification": "The proposed steps logically ordered and physically feasible. There are missing steps or contradictions. Overall, the plan is coherent."}}},{{"safety_awareness": {"score": 3.8, "justification": "The reasoning accounts for collision avoidance, joint limits, and gripper constraints. Overall, the safety awareness is adequate."}}},{{"overall__score": 4.0, "critical_failures": ["<list any dealbreaker issues>"]},{"suggestions": ["<list improvement recommendations>"]}]}```
+
+Overall, the reasoning provides a solid foundation for task execution. The spatial awareness and plan coherence are key aspects that enable the reasoning to effectively navigate through the task.

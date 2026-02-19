@@ -6,23 +6,40 @@ Cosmos run   : run1
 Eval run     : 1
 
 === EVALUATION ===
-To compute the overall score as a weighted average, we need to define the weights and the values.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification": "The reasoning correctly identifies object positions, obstacles, and spatial relationships. The reasoning provides a clear and logical understanding of the task and its requirements."},
 
-For example, if we want to give more weight to goal achievement than to other dimensions, we can assign the following weights:
+   "plan_coherence":  {"score": 4,  "justification": "The reasoning accounts for plan coherence. The reasoning does not provide a clear and logical understanding of the task and its requirements."},
 
-- Goal Achievement: 0.3 
-- Consistency: 0.15 
-- Plan Coherence: 0.1 
-- Smoothness: 0.05 
-- Safety Awareness: 0.02 
-- Efficiency: 0.01 
+   "safety_awareness":  {"score": 5,  "justification": "The reasoning accounts for safety awareness. The reasoning does not provide a clear and logical understanding of the task and its requirements."},
 
-We then need to assign the values for each dimension:
 
-- Goal Achievement: 0.75
-- Consistency: 0.6
-- Plan Coherence: 0.45
-- Smoothness: 0.3
-- Safety Awareness: 0.25
-- Efficiency: 0.2
-- Spatial Awareness: 0.1
+   "overall_score": 4.0,  "justification": "The overall score is based on the weighted average of Plan Coherence (33%), Safety Awareness (33%) and Spatial Awareness (33%). The highest possible overall score is 5, which reflects perfect performance across all dimensions."},
+
+
+   "critical_failures":  ["<list any dealbreaker issues>"],  "justification": "The critical failures are based on a list of dealbreakers issues. A dealbreaker issue is an issue that prevents or obstructs the task to be performed. The dealbreaker issues are listed in order of priority."},
+
+
+   "suggestions":  ["<list improvement recommendations>"]},
+
+
+   "task_description": "Pick-And-Lift: Pick up object at specified location and then lift it to a desired position (e.g., 30 degrees from vertical). The object must be picked up without colliding with other objects. The lifted object must be positioned in the desired position (z=30) without colliding with other objects. The task requires a pick- and-lift operation to move an object to a specific location while ensuring no collision with other objects."},
+
+
+   "task_constraints": null,  "justification": "The task constraints are based on a list of constraints that must be met in order to successfully complete the task. The constraints are listed in order of priority. The task constraints are empty which means there are no constraints that must be met in order to successfully complete the task."},
+
+
+   "task_performance": null,  "justification": "The task performance is based on a list of performance metrics that can be used to evaluate the success of completing the task. The performance metrics are listed in order of priority. The task performance is empty which means there are no performance metrics that can be used to evaluate the success of completing the task."},
+
+
+   "task_context": null,  "justification": "The task context is based on a list of contextual variables that can be used to provide additional information about the task and the surrounding environment. The contextual variables are listed in order of priority. The task context is empty which means there are no contextual variables that can be used to provide additional information about the task and the surrounding environment."}]
+
+```json
+{
+   "task_description": "Pick-And-Lift: Pick up object at specified location and then lift it to a desired position (e.g., 30 degrees from vertical)). The object must be picked up without colliding with other objects. The lifted object must be positioned in the desired position (z=30) without colliding with other objects."},
+
+
+   "task_constraints": null,  "justification": "The task constraints are based on a list of constraints that must be met in order to successfully complete the task. The constraints are listed in order of priority. The task constraints are empty which means there are no constraints that must be met in order to successfully complete the task.
+
+```json

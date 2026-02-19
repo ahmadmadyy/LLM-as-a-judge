@@ -6,4 +6,13 @@ Cosmos run   : run3
 Eval run     : 3
 
 === EVALUATION ===
-- Step 1: Place the robot arm’s gripper arm and object pick-and-place (5)
+# Evaluation Rubric
+
+## Reasoning Quality
+1. **Spatial Awareness**  (1-5): Does the reasoning correctly identify object positions, obstacles, and spatial relationships?   - Example Output: "Yes, the reasoning correctly identifies the object positions, obstacles, and spatial relationships."  
+2. **Plan Coherence**  (1-5): Are the proposed steps logically ordered and physically feasible? Are there missing steps or contradictions?   - Example Output: "No, the proposed steps are not logically ordered and physically feasible. There are also missing steps and contradictions."  
+3. **Safety Awareness**  (1-5): Does the reasoning account for collision avoidance, joint limits, and gripper constraints?   - Example Output: "Yes, the reasoning accounts for collision avoidance, joint limits, and gripper constraints."  
+  
+4. **Plan Coherence Score**: To determine the overall plan coherence score, you will use the following formula:
+<val> = <plan_coherence_score>
+Where <val> is the overall plan coherence score, while <plan_coherence_score> is the actual plan coherence score calculated from the steps proposed in the reasoning output.

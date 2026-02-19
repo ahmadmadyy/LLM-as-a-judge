@@ -6,12 +6,11 @@ Cosmos run   : run2
 Eval run     : 1
 
 === EVALUATION ===
-Overall score: 2.75 (weighted average)
-
-Critical failures:
-1. The preposition "to" is used for the purpose of indicating a relationship between two entities.
-2. The preposition "to" is used for the purpose of indicating a relationship between two entities.
-
-Suggestions:
-
-1. The preposition "to" is used for the purpose of indicating a relationship between two entities.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification": "The reasoning correctly identifies object positions, obstacles, and spatial relationships."}}, 
+   { "plan_coherence":  {"score": 5,  "justification": "The reasoning accounts for logical order and physical feasibility of proposed steps."}}, 
+   { "safety_awareness":  {"score": 5,  "justification": "The reasoning accounts for collision avoidance, joint limits, and gripper constraints."}}}, 
+   "overall__score": 3.75, 
+   "critical_failures":  ["<list any dealbreaker issues>"] }, 
+   { "suggestions":  ["<list improvement recommendations>"]"] } ] }

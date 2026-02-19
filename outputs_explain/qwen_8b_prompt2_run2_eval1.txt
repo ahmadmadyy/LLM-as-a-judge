@@ -6,6 +6,13 @@ Cosmos run   : run2
 Eval run     : 1
 
 === EVALUATION ===
-The overall_ score is calculated as the weighted average of each critical failure and improvement recommendation.
-For example, if Goal Achievement has a value of 80%, Consistency has a value of 95%, Plan Coherence has a value of 90%, Smoothness has a value of 95%, Safety Awareness has a value of 90%, Efficiency has a value of 95%, Spatial Awareness has a value of 85%, the overall_ score is calculated as follows:
-(80% * 90% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95% * 90% * 95% * 95%
+```json
+{
+   "spatial_awareness":  {"score": 4,  "justification":  "Object position identified correctly. Spatial relationships between objects and obstacles are described accurately."}},   
+   "plan_coherence":  {"score": 5,  "justification":  "Steps logically ordered and physically feasible. No missing steps or contradictions detected."}}},   
+   "safety_awareness":  {"score": 4,  "justification":  "Collision avoidance strategies described accurately. Joint limits and gripper constraints accounted for appropriately."}}},   
+   "overall_ score":  3.6, 
+   "critical _failures": ["<list any dealbreaker issues>"], 
+   "suggestions": ["<list improvement recommendations>"]]
+}
+```

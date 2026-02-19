@@ -6,4 +6,14 @@ Cosmos run   : run1
 Eval run     : 3
 
 === EVALUATION ===
-Note: The given question is not a real-world scenario or task. It is a hypothetical situation for evaluation purposes. In such cases, the provided answer should be seen as a general guidance and not necessarily applicable to specific scenarios or tasks.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning successfully identifies the object positions, obstacles, and spatial relationships."}},  
+   "plan_coherence":  {"score": 4,  "justification":  "The proposed steps are logically ordered and physically feasible. However, there are missing steps or contradictions."}},  
+  
+   "safety_awareness":  {"score": 5,  "justification":  "The reasoning successfully accounts for collision avoidance, joint limits, and gripper constraints."}},  
+  
+   "overall__score": 3.0,  
+   "critical_failures":  ["<list critical dealbreakers issues>"],  
+   "suggestions":  ["<list improvement recommendations>"]]
+}

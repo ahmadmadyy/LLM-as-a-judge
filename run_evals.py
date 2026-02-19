@@ -15,7 +15,7 @@ import urllib.error
 BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
 INPUTS_DIR  = os.path.join(BASE_DIR, "outputs_runs")
 OUTPUT_DIR  = os.path.join(BASE_DIR, "outputs_explain")
-EVAL_PROMPT = open(os.path.join(BASE_DIR, "eval_prompt.txt")).read()
+EVAL_PROMPT = open(os.path.join(BASE_DIR, "eval_prompt_no_traj.txt")).read()
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

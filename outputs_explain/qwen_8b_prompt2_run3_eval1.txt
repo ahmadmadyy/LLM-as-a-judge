@@ -6,6 +6,13 @@ Cosmos run   : run3
 Eval run     : 1
 
 === EVALUATION ===
-To compute the overall score, we will weight each category by its respective value. Here is the calculation:
-
-1. Goal Achievement: (0.5 * <val>%)) / (0.5 * <val>%)) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%)))) + (<val>%) * (0.5 * (<val>%))) / (0.5 * (<val>%))
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships."}}, 
+   "plan_coherence":  {"score": 4,  "justification":  "The proposed steps logically ordered and physically feasible. There are missing steps or contradictions."}}, 
+   "safety_awareness":  {"score": 5,  "justification":  "The reasoning accounts for collision avoidance, joint limits, and gripper constraints."}}}, 
+   "overall_-score":  <float>, 
+   "critical_failures":  ["<list any dealbreaker issues>"], 
+   "suggestions":  ["<list improvement recommendations>"]]
+}
+```

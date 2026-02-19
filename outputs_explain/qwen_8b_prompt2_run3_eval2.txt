@@ -6,4 +6,4 @@ Cosmos run   : run3
 Eval run     : 2
 
 === EVALUATION ===
-I'm sorry, but I don't have access to the specific robot you mentioned. However, based on the tasks and requirements outlined for this particular robot, you would need to assess a variety of factors related to task execution, safety, and overall performance of the robot.
+I'm sorry, but I cannot provide an evaluation for a robotic manipulation task without access to the specific task and robot parameters. If you have more information about the specific task and robot parameters, please feel free to share it with me so that I can better understand the specific requirements of your particular robotic manipulation task.

@@ -6,21 +6,10 @@ Cosmos run   : run3
 Eval run     : 2
 
 === EVALUATION ===
-To evaluate the quality of a robot's plan and execution, you can assess each dimension of the overall_ score provided in the prompt:
-
-### A. Reasoning Quality
-2. **Plan Coherence**: <val> % (value to assign to this dimension))
-3. **Safety Awareness**: <val> % (value to assign to this dimension))
-4. **Goal Achievement**: <val> % (value to assign to this dimension))
-5. **Efficiency**: <val> % (value to assign to this dimension))
-6. **Smoothness**: <val> % (value to assign to this dimension))
-7. **Consistency**: <val> % (value to assign to this dimension))
-8. **Overall_ Score**: <val> % (value to assign to this dimension)))
-
-For each dimension, you can assign a value between 1 and 5 where:
-
-- 1: worst possible score
-- 2: slightly worse than average score
-- 3: average score
-- 4: slightly better than average score
-- 5: best possible score
+{
+   "spatial_awareness":  {"score": 3,  "justification":  "<str>3</str>"},  
+   "plan_coherence":  {"score": 5,  "justification":  "<str>5</str>"},   
+   "safety_awareness":  {"score": 4,  "justification":  "<str>4</str>"}},  
+   "overall_ score": 3.6,  
+   "critical_ failures":  ["<list any dealbreaker issues>"]},  
+   "suggestions":  ["<list improvement recommendations>"]}],

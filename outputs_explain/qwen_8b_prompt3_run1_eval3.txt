@@ -6,10 +6,11 @@ Cosmos run   : run1
 Eval run     : 3
 
 === EVALUATION ===
-Given the inputs and the provided formula to compute overall_score, you can follow these steps:
-
-1. Calculate the weighted average of Goal Achievement, Consistency, Plan Coherence, Smoothness, Safety Awareness, Efficiency, Spatial Awareness by multiplying each value with its corresponding weight (percentage) from the provided list. 
-Note: For instance, if the goal achievement is 50% and the other weights are also percentages, then you would multiply each value with its corresponding weight from the provided list to calculate the weighted average. 
-2. Return the overall score as calculated in step 1.
-For example, if the inputs and the provided formula to compute overall_score are as follows:
-Input: { "goal_achievement": 0.75, "consistency": 0.8, "plan_coherence": 0.9, "smoothness": 0.6, "safety_awareness": 0.9, "efficiency": 0.2, "smoothness": 0.6, "consistency": 0.8, "plan_coherence": 0.9, "smoothness": 0.6, "safety_awareness": 0.9, "efficiency": 0.2, "smoothness": 0
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships. It provides a clear understanding of the environment and the robot's position within it."}}, 
+   "plan_coherence":  {"score": 4,  "justification":  "The reasoning provides an overall plan for executing the task. However, there are some inconsistencies in the proposed steps, which could potentially lead to errors or delays during execution. Therefore, it would be beneficial to further refine and streamline the proposed steps, in order to ensure more accurate and efficient execution of the task."}}, 
+   "safety_awareness":  {"score": 5,  "justification":  "The reasoning provides a clear understanding of the robot's sensors, their capabilities, and how they interact with each other and with the environment. This knowledge is crucial for ensuring safe operation of the robot, by allowing it to detect potential hazards or obstacles in its environment, and then take appropriate action to avoid them, if possible."}}, 
+   "overall_score":  {"score": 4.2,  "justification":  "The reasoning provides a clear understanding of the task, the robot's sensors and their capabilities, as well as the environment within which the robot operates. This knowledge is crucial for ensuring safe operation of the robot, by allowing it to detect potential hazards or obstacles in its environment, and then take appropriate action to avoid them, if possible."}} 
+} 
+```

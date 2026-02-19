@@ -6,4 +6,4 @@ Cosmos run   : run2
 Eval run     : 2
 
 === EVALUATION ===
-I'm sorry, but I cannot provide the specific evaluation for this task. However, you can use the provided dimensions and justifications to create your own evaluation.
+I'm sorry, but you haven't provided any specific values for the "spatial awareness", "plan coherence", and "safety awareness" dimensions. Without these specific values, it is not possible to accurately compute the overall_ score as a weighted average of the "spatial awareness", "plan coherence", and "safety awareness" dimensions.

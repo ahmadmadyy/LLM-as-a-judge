@@ -6,32 +6,33 @@ Cosmos run   : run2
 Eval run     : 1
 
 === EVALUATION ===
-To compute the overall score, we will use the following formula:
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships. The highest score of 5 was given for the identification of spatial relationships."}}, 
+   "plan_coherence":  {"score": 4,  "justification":  "The reasoning is logically ordered and physically feasible. However, there are missing steps or contradictions that can be improved upon."}}, 
+   "safety_awareness":  {"score": 3,  "justification":  "The reasoning accounts for collision avoidance, joint limits, and gripper constraints. However, there are areas where more comprehensive safety awareness could be introduced to further improve the performance of the robot."}}}, 
+   "overall__score": 4, 
+   "critical_failures":  ["<list any dealbreaker issues>"]}, 
+   "suggestions":  ["<list improvement recommendations>"]]
+} 
+```
 
-Overall Score = (Goal Achievement * Weight Goal) + (Consistency * Weight Consistency) + (Plan Coherence * Weight Plan Coherence) + (Smoothness * Weight Smoothness) + (Safety Awareness * Weight Safety Awareness) + (Efficiency * Weight Efficiency) + (Spatial Awareness * Weight Spatial Awareness))
+The weighted average of each dimension is calculated as follows:
 
-Now, let's calculate the overall score using the provided values:
+- Plan Coherence: (5 * 0.1) + (4 * 0.2)) = 3.6
+- Safety Awareness: (3 * 0.1)) + (4 * 0.2))) = 2.4
+- Spatial Awareness: (5 * 0.1)) + (4 * 0.2))) = 3.6
 
-- Goal Achievement: 0.8
-- Consistency: 0.6
-- Plan Coherence: 0.5
-- Smoothness: 0.4
-- Safety Awareness: 0.3
-- Efficiency: 0.2
-- Spatial Awareness: 0.1
+The overall score for the reasoning is calculated as follows:
 
-Now, let's calculate the overall score using the provided values:
+(3.6 + 2.4 + 3.6) / 3 = 3.3
 
-Overall Score = (Goal Achievement * Weight Goal) + (Consistency * Weight Consistency) + (Plan Coherence * Weight Plan Coherence) + (Smoothness * Weight Smoothness) + (Safety Awareness * Weight Safety Awareness)) / 10
+Therefore, the weighted average of each dimension for this reasoning task is:
 
-Now, let's calculate the overall score using the provided values:
+- Plan Coherence: 3.6
+- Safety Awareness: 2.4
+- Spatial Awareness: 3.6
 
-Overall Score = ((Goal Achievement * Weight Goal) + (Consistency * Weight Consistency) + (Plan Coherence * Weight Plan Coherence) + (Smoothness * Weight Smoothness) + (Safety Awareness * Weight Safety Awareness)) / 10
+The overall score for this reasoning task is:
 
-Now, let's calculate the overall score using the provided values:
-
-Overall Score = ((Goal Achievement * Weight Goal) + (Consistency * Weight Consistency) + (Plan Coherence * Weight Plan Coherence) + (Smoothness * Weight Smoothness) + (Safety Awareness * Weight Safety Awareness)))) / 10
-
-Overall Score = 3.5
-
-Therefore, the overall score for this task is 3.5.
+3.3

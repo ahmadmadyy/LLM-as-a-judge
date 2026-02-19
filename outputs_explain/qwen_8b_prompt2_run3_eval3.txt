@@ -6,7 +6,18 @@ Cosmos run   : run3
 Eval run     : 3
 
 === EVALUATION ===
-To compute the overall_score, you would need to define weights for each dimension. Once you have defined the weights, you can calculate the overall_score as follows:
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "<str> Spatial awareness is excellent. The reasoning accurately identifies object positions, obstacles, and spatial relationships."
 
-```
-overall_score = (goal_achievement * weight_goal) + ((consistency * weight_consistency)) + ((plan_coherence * weight_plan_coherence})) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness)))) + ((efficiency * weight_efficiency)))) + ((smoothness * weight_smoothness)))) + ((safety_awareness * weight_safety_awareness))
+},
+{
+   "plan_coherence":  {"score": 4,  "justification":  "<str> Plan coherence is good. The reasoning proposes logical steps that are physically feasible and do not have missing steps or contradictions.
+
+."</},
+{
+   "safety_awareness":  {"score": 5,  "justification":  "<str> Safety awareness is excellent. The reasoning accurately accounts for collision avoidance, joint limits, and gripper constraints.
+
+."</},
+{
+   "overall__score": 34,  "critical_failures":  ["<list any dealbreaker issues>">],  "suggestions":  ["<list improvement recommendations>">"] }, {"" <span class="hljs-keyword">Output</span> >"}]

@@ -6,34 +6,4 @@ Cosmos run   : run1
 Eval run     : 1
 
 === EVALUATION ===
-To compute overall_ score as the weighted average, we need to define weights for each dimension. In this case, we can assign following weights:
-
-- Goal Achievement: 0.3 (30% of overall score))
-- Consistency: 0.2 (20% of overall score))
-- Plan Coherence: 0.1 (10% of overall score)))
-- Smoothness: 0.1 (10% of overall score)))
-- Safety Awareness: 0.05 (5% of overall score)))
-- Efficiency: 0.05 (5% of overall score)))
-- Spatial Awareness: 0.02 (2% of overall score)))
-
-Now, we can compute overall_ score as the weighted average using following formula:
-
-overall_score = goal_achievement_weight * goal_achievement_value + consistency_weight * consistency_value + plan_coherence_weight * plan_coherence_value + smoothness_weight * smoothness_value + safety_awareness_weight * safety_awareness_value + efficiency_weight * efficiency_value + spatial_awareness_weight * spatial_awareness_value
-
-Now, we need to define values for each dimension. In this case, we can assign following values:
-
-- Goal Achievement: 0.5
-- Consistency: 0.3
-- Plan Coherence: 0.2
-- Smoothness: 0.1
-- Safety_ Awareness: 0.05
-- Efficiency: 0.05
-- Spatial_ Awareness: 0.02
-
-Now, we can compute overall_ score as the weighted average using following formula:
-
-overall_score = goal_achievement_weight * goal_achievement_value + consistency_weight * consistency_value + plan_coherence_weight * plan_coherence_value + smoothness_weight * smoothness_value + safety_awareness_weight * safety_awareness_value + efficiency_weight * efficiency_value + spatial_awareness_weight * spatial_awareness_value
-
-Now, we can compute overall_ score as the weighted average using following formula:
-
-overall_score = goal_achievement_weight * goal_achievement_value + consistency_weight * consistency_value + plan_coherence_weight * plan_coherence_value + smoothness_weight * smoothness_value + safety_awareness_weight * safety_awareness_value + efficiency_weight * efficiency_value + spatial_awareness_weight * spatial_awareness_value
+I'm sorry, but there is no value for "Spatial Awareness" in your evaluation. Can you please provide me with this information? I would be happy to help you evaluate this task!

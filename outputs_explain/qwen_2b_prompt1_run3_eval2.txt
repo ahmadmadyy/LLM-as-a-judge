@@ -6,4 +6,10 @@ Cosmos run   : run3
 Eval run     : 2
 
 === EVALUATION ===
-```
+```json
+{
+   "plan_coherence": <val>%, 
+   "safety_awareness": <val>%,
+   "spatial_awareness": <val>%,
+   "task_sequence": <val>%,
+   "objectives": [5]

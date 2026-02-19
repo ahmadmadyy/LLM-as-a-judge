@@ -6,16 +6,10 @@ Cosmos run   : run2
 Eval run     : 2
 
 === EVALUATION ===
-iven the text-based plan only, I will evaluate the reasoning and consistency, and assume a perfect trajectory for goal achievement, efficiency, and smoothness. The overall score is still calculated based on all dimensions.
-
 {
-  "spatial_awareness": {"score": 5, "justification": "The reasoning identifies object positions, obstacles, and spatial relationships correctly."},
-  "plan_coherence": {"score": 5, "justification": "The proposed steps are logically ordered and physically feasible with no missing steps or contradictions."},
-  "safety_awareness": {"score": 5, "justification": "The reasoning accounts for collision avoidance, joint limits, and gripper constraints."},
-  "goal_achievement": {"score": 5, "justification": "Assuming a perfect trajectory, the robot reaches the target placement."},
-  "efficiency": {"score": 5, "justification": "Assuming a perfect trajectory, it is reasonably direct with no unnecessary detours or reversals."},
-  "smoothness": {"score": 5, "justification": "Assuming a perfect trajectory, joint angle transitions are gradual and physically realistic."},
-  "consistency": {"score": 5, "justification": "The actual trajectory follows the plan described in the reasoning."},
+  "spatial_awareness": {"score": 5, "justification": "The reasoning correctly identifies object positions and the keep-out zone, accounting for spatial relationships."},
+  "plan_coherence": {"score": 5, "justification": "The proposed steps are logically ordered, physically feasible, and complete."},
+  "safety_awareness": {"score": 5, "justification": "The reasoning accounts for collision avoidance with the keep-out zone, joint limits by adhering to maximum speed, and gripper constraints such as closing time."},
   "overall_score": 5.0,
   "critical_failures": [],
   "suggestions": []

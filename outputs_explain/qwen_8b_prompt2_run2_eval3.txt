@@ -6,11 +6,11 @@ Cosmos run   : run2
 Eval run     : 3
 
 === EVALUATION ===
-I'm sorry, but you have not provided the necessary inputs to evaluate the task. Please provide the following inputs:
-1. Goal Achievement: <val>% (e.g., 0.9 for stopping at threshold)
-2. Consistency: <val>% (e.g., 0.5 for lateral misalignment less than 1 mm))
-3. Plan Coherence: <val>% (e.g., 0.5 for plan coherence lower than 1 m)")
-4. Smoothness: <val>% (e.g., 0.5 for smoothness lower than 1 m))
-5. Safety Awareness: <val>% (e.g., 0.5 for safety awareness lower than 1 m)))
-6. Efficiency: <val>% (e.g., 0.5 for efficiency lower than 1 m))
-7. Spatial Awareness: <val>
+{
+   "spatial_awareness":  {"score": 3,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships."}}, {
+   "plan_coherence":  {"score": 4,  "justification":  "The proposed steps logically ordered and physically feasible. There are no missing steps or contradictions."}}, 
+   "safety_awareness":  {"score": 5,  "justification":  "The reasoning accounts for collision avoidance, joint limits, and gripper constraints."}}, {
+   "overall__score": 3.75,  "justification":  "The overall score is calculated as the weighted average of Plan Coherence, Safety Awareness, and Spatial Awareness scores: Plan Coherence = 4.0 Safety Awareness = 5.0 Spatial Awareness = 3.0 Weighting factor = 1.0 Overall score = (Plan Coherence * Weighting Factor) + ((Safety Awareness * Weighting Factor)) + ((Spatial Awareness * Weighting Factor))) The values are rounded to the nearest whole number."}}, {
+   "critical_failures":  ["<list any dealbreaker issues>"]}, 
+   "suggestions":  ["<list improvement recommendations>"]}
+```

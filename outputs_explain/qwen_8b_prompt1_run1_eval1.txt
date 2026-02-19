@@ -6,4 +6,12 @@ Cosmos run   : run1
 Eval run     : 1
 
 === EVALUATION ===
-The overall_ score can be computed as the weighted average of each critical failure and suggestion, where a higher weight factor will contribute more to the final score.
+```json
+{
+   "spatial_awareness":  {"score": 3,  "justification":  "<str> Top-down grasp is performed. Spatial awareness of the task is high."}},  
+   "plan_coherence":  {"score": 5,  "justification":  "<str> Plan coherence of the task is high."}}},  
+   "safety_awareness":  {"score": 4,  "justification":  "<str> Safety awareness of the task is medium."}}},  
+   "overall__score": 3.5, 
+   "critical_failures": ["<list any dealbreaker issues>"]}, 
+   "suggestions": ["<list improvement recommendations>"]}] 
+```

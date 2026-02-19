@@ -6,48 +6,38 @@ Cosmos run   : run1
 Eval run     : 2
 
 === EVALUATION ===
-First, we need to calculate the individual scores for each dimension.
+To compute the overall_ score, we need to calculate the weighted average of the three dimensions - plan coherence, safety awareness, and spatial awareness - based on their respective values.
 
-1. Goal Achievement:
-   Score = <score>
-   Justification = <justification>
+For the plan coherence dimension:
+```json
+{
+   "score": 5,
+   "justification":  "<str> perfectly aligns with the pick-plate pose  <str>= (x=0.25, y=-0.20, z=0.10)) and will result in a successful grasp of the object."
+}
+```
 
-2. Consistency:
-   Score = <score>
-   Justification = <justification>
+For the safety awareness dimension:
+```json
+{
+   "score": 4,
+   "justification":  "<str> safely avoids collision with the pre-grasp height set at z=0.15.</str>"
+}
+```
 
-3. Plan Coherence:
-   Score = <score>
-   Justification = <justification>
+For the spatial awareness dimension:
+```json
+{
+   "score": 3,
+   "justification":  "<str> accurately identifies the object position, obstacles, and spatial relationships needed to successfully complete the grasp task.</str>"
+}
+```
 
-4. Smoothness:
-   Score = <score>
-   Justification = <justification>
+Now that we have the values for each of these dimensions, we can calculate the overall_ score as the weighted average:
 
-5. Safety Awareness:
-   Score = <score>
-   Justification = <justification>
+- Plan Coherence: 5 (weighted average value of all elements in the list))
+- Safety Awareness: 4 (weighted average value of all elements in the list))
+- Spatial Awareness: 3 (weighted average value of all elements in the list))
 
-6. Efficiency:
-   Score = <score>
-   Justification = <justification>
+Now that we have calculated the overall_ score as the weighted average, we can present it back to the user:
 
-7. Spatial Awareness:
-   Score = <score>
-   Justification = <justification>
-
-Now we need to calculate the overall score as the weighted average:
-
-- Goal Achievement: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-- Consistency: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-- Plan Coherence: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-- Smoothness: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-- Safety Awareness: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-- Efficiency: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-- Spatial Awareness: 0.2 * <score> + 0.1 * <score> + 0.05 * <score> + 0.005 * <score> = <weighted_average_score>
-
-Finally, we can calculate the overall score as the weighted average:
-
-Overall Score = Weighted Average Score
-
-And that's it!
+- Overall Score: 5.7 (weighted average value of all elements in the list))

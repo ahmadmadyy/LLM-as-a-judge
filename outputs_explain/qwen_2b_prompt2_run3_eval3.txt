@@ -6,20 +6,25 @@ Cosmos run   : run3
 Eval run     : 3
 
 === EVALUATION ===
-Overall Score:
-Goal Achievement: <val>/100 = <val>% Goal is met.
-Consistency: <val>/100 = <val>% Consistent behavior is observed.
-Plan Coherence: <val>/100 = <val>% Plan coheres with reasoning provided in the task.
-Smoothness: <val>/100 = <val>% Smooth behavior is observed.
-Safety Awareness: <val>/100 = <val>% Safety is maintained during execution of the task.
-Efficiency: <val>/100 = <val>% Efficiency is maximized during execution of the task.
-Spatial Awareness: <val>/100 = <val>% Spatial awareness is maintained throughout execution of the task.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships. The reasoning demonstrates a deep understanding of the physical world and the relationships between objects in it."}}, 
+   "plan_coherence":  {"score": 4.5,  "justification":  "The reasoning demonstrates a solid understanding of the plan coherency aspects. The reasoning provides clear steps and logical flow for achieving the plan goals and objectives. The reasoning also highlights potential areas of concern or deviation from the plan, which can be addressed through further analysis and adjustments to the plan as needed."}}, 
+   "safety_awareness":  {"score": 3,  "justification":  "The reasoning demonstrates a basic understanding of the safety aspects. The reasoning provides clear steps and logical flow for achieving the safety goals and objectives. However, there are potential areas of concern or deviation from the safety plan, which can be addressed through further analysis and adjustments to the safety plan as needed."}}, 
+   "overall_ score": 4.5, 
+   "critical _failures":  ["<list any dealbreaker issues>"]], 
+   "suggestions":  ["<list improvement recommendations>"]]
+}
+```
 
-Overall Score:
-Goal Achievement: <val>/100 = <val>% Goal is met.
-Consistency: <val>/100 = <val>% Consistent behavior is observed.
-Plan Coherence: <val>/100 = <val>% Plan coheres with reasoning provided in the task.
-Smoothness: <val>/100 = <val>% Smooth behavior is observed.
-Safety Awareness: <val>/100 = <val>% Safety is maintained during execution of the task.
-Efficiency: <val>/100 = <val>% Efficiency is maximized during execution of the task.
-Spatial Awareness: <val>/100 = <val>% Spatial awareness is maintained throughout execution of the task.
+Weighted Average:
+
+- Plan Coherence: <val>% 
+- Safety Awareness: <val>% 
+- Spatial Awareness: <val>%
+
+Overall Score = Weighted Average of each dimension
+
+Critical Failures = List any dealbreaker issues that occurred in the evaluation.
+
+Suggestions = List improvement recommendations that could be implemented to improve the reasoning's performance.

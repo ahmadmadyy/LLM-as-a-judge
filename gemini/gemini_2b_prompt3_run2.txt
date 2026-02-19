@@ -1,0 +1,10 @@
+Judge LLM    : gemini-2.5-flash
+Cosmos model : 2b
+Prompt       : prompt3
+Cosmos run   : run2
+
+```json
+{
+  "spatial_awareness": {
+    "score": 1,
+    "justification": "The reasoning fails to correctly account for the keep-out zone during the pick operation. The pick object is located at (0.40, 0.10, 0.05). The keep-out zone spans X: [0.30, 0.40], Y: [-0.10, 0.10], Z: [0.00, 0.20]. The pick object's X and Y coordinates (0.40, 0.10) are on the boundary of the keep-out zone, and its Z coordinate (0.05) is within the zone.

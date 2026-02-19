@@ -6,4 +6,13 @@ Cosmos run   : run2
 Eval run     : 2
 
 === EVALUATION ===
-Given the input for the task, it is unclear which exact robot manipulation task or scenario is being referred to. Therefore, it is not possible to accurately evaluate the reasoning quality and trajectory alignment of a specific robot manipulation task or scenario as it would require knowledge of that particular task or scenario.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification": "The reasoning correctly identifies object positions, obstacles, and spatial relationships. The score of 5 indicates that the reasoning performed exceptionally well."},  
+   "plan_coherence":  {"score": 4,  "justification": "The reasoning accounts for plan coherence, logically ordered steps, physical feasibility, missing steps or contradictions. The score of 4 indicates that the reasoning performed adequately well."},  
+   "safety_awareness":  {"score": 5,  "justification": "The reasoning accounts for safety awareness, collision avoidance, joint limits, gripper constraints. The score of 5 indicates that the reasoning performed exceptionally well."},  
+   "overall_score": 4,  
+   "critical_failures":  ["<list any dealbreaker issues>"]},  
+   "suggestions":  ["<list improvement recommendations>"]]
+}
+```

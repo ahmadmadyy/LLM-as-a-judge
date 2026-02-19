@@ -6,13 +6,8 @@ Cosmos run   : run3
 Eval run     : 3
 
 === EVALUATION ===
-the
+then, the The
 
-, the
-m
-.
-
-Then, then
-
-The.
-   Then.
+The
+Then
+ then or any.

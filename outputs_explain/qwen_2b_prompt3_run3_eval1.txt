@@ -6,4 +6,8 @@ Cosmos run   : run3
 Eval run     : 1
 
 === EVALUATION ===
-```json
+To compute the overall score, you need to define weights for each plan coherence score, safety awareness score, and spatial awareness score. You can assign weights ranging from 0 to 1, where a weight of 0 indicates no weight should be assigned, while a weight of 1 indicates all weight should be assigned.
+
+Once you have defined the weights for each plan coherence score, safety awareness score, and spatial awareness score, you can compute the overall score by multiplying each weight by its corresponding plan coherence score, safety awareness score, or spatial awareness score, summing up the products, and dividing it by the total weight. The resulting value represents the overall score.
+
+Note that there are many different ways to define weights for each plan coherence score, safety awareness score, and spatial awareness score. It is important to choose weights that align with your understanding of the context and goals of the task.

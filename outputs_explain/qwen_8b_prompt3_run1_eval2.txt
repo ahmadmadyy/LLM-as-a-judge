@@ -6,22 +6,4 @@ Cosmos run   : run1
 Eval run     : 2
 
 === EVALUATION ===
-Assuming you have provided the values for each dimension, we can compute the overall score using the following formula:
-Overall Score = (Goal Achievement * Weight Goal Achieve)) / Total Weight
-Where:
-- Overall Score is the weighted average of all dimensions.
-- Goal Achievement is the value for the "goal achievement" dimension. If you haven't provided a value for this dimension, it can be assumed to have a value of 1, representing excellent performance in this dimension.
-- Weight Goal Achieve is the weight assigned to the "goal achievement" dimension. If you haven't provided a value for this weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
-- Total Weight is the sum of weights assigned to all dimensions. If you haven't provided a value for this total weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
-
-Using these values, we can compute the overall score using the following formula:
-Overall Score = (Goal Achievement * Weight Goal Achieve)) / Total Weight
-Where:
-- Overall Score is the weighted average of all dimensions.
-- Goal Achievement is the value for the "goal achievement" dimension. If you haven't provided a value for this dimension, it can be assumed to have a value of 1, representing excellent performance in this dimension.
-- Weight Goal Achieve is the weight assigned to the "goal achievement" dimension. If you haven't provided a value for this weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
-- Total Weight is the sum of weights assigned to all dimensions. If you haven't provided a value for this total weight, it can be assumed to have a value of 1, representing equal importance given to all dimensions.
-Overall Score = (Goal Achievement * Weight Goal Achieve)) / Total Weight
-Where:
-- Overall Score is the weighted average of all dimensions.
-- Goal Achievement is the value for the "goal achievement" dimension. If you haven't provided a value for this dimension, it can be assumed to have a value
+{ "spatial_awareness": { "score": <int>, "justification": "<str>" } } Compute overall_ score as the weighted average: - Plan Coherence: <val>% - Safety Awareness: <val>% - Spatial Awareness: <val>% Overall score = 3.5 (out of 5 points) Critical failures: - Lack of spatial awareness, causing confusion in picking and placing objects. - Lack of plan coherence, causing inconsistencies and errors in task execution. Suggestions: - Ensure proper spatial awareness training for robot operators to prevent confusion during pick and place tasks. - Ensure proper plan coherence training for robot operators to prevent inconsistencies and errors during task execution.

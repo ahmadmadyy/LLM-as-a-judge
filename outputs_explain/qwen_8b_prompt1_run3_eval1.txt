@@ -6,12 +6,6 @@ Cosmos run   : run3
 Eval run     : 1
 
 === EVALUATION ===
-f, then, then
-- do the
+then, the
 
-.
-
-The
-The. The
-
-Then.
+    The To

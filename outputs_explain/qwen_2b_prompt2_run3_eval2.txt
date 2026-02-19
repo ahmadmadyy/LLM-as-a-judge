@@ -6,17 +6,12 @@ Cosmos run   : run3
 Eval run     : 2
 
 === EVALUATION ===
-Overall Score = (Goal Achievement x Weight Goal) + (Consistency x Weight Consistency)) + (Plan Coherence x Weight Plan Coherence)) + (Smoothness x Weight Smoothness)) + (Safety Awareness x Weight Safety Awareness)) + (Efficiency x Weight Efficiency)) + (Spatial Awareness x Weight Spatial Awareness))
-
-Weight Goal = 0.2
-Weight Consistency = 0.15
-Weight Plan Coherence = 0.13
-Weight Smoothness = 0.11
-Weight Safety Awareness = 0.1
-Weight Efficiency = 0.09
-Weight Spatial Awareness = 0.07
-
-Suggestions:
-- Consider using a more accurate position sensor to improve the spatial awareness of the robot.
-- Consider using a more efficient control algorithm to reduce the time taken by the robot to complete its task.
-- Consider using a more robust safety system to detect and avoid collisions with other objects, as well as with the robot itself.
+```json
+{
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships. All critical failures are identified and addressed."},  
+   "plan_coherence":  {"score": 4,  "justification":  "The proposed steps logically ordered and physically feasible. There are missing steps or contradictions. Overall, the plan coherence is rated as 4 out of 5."}},  
+   "safety_awareness":  {"score": 3,  "justification":  "The reasoning accounts for collision avoidance, joint limits, and gripper constraints. However, there are some critical failures that were not identified or addressed by the reasoning."}}},  
+   "overall_ score": 5,  
+   "critical_failures":  ["<list any dealbreaker issues>"]],  
+   "suggestions":  ["<list improvement recommendations>"]] }
+```

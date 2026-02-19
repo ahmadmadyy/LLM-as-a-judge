@@ -6,20 +6,12 @@ Cosmos run   : run1
 Eval run     : 2
 
 === EVALUATION ===
-To compute the overall_ score, we need to weigh each critical failures and suggestions based on their importance. Then, we can calculate the weighted average of these values, which will give us the overall_ score.
-```markdown
-## Overall Score
-
-The following JSON contains the overall_ score computed as the weighted average of the scores for each critical failures and suggestions.
-
 ```json
 {
-   "overall_score": 5.00,
-   "critical_failures": ["<list dealbreaker issues>"]],
-   "suggestions":  ["<list improvement recommendations>"]]
-}
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning has a high score indicating that it accurately identifies object positions, obstacles, and spatial relationships."}},   "plan_coherence":  {"score": 4,  "justification":  "The reasoning has a medium score indicating that it has a reasonable plan coherence score based on the provided information."}},   "safety_awareness":  {"score": 3,  "justification":  "The reasoning has a low score indicating that it does not have a reasonable safety awareness score based on the provided information."}}],   "critical_failures":  ["<list any dealbreaker issues>"],   "suggestions":  ["<list improvement recommendations>"]}, {   "spatial_awareness":  {"score": 4,  "justification":  "The reasoning has a medium score indicating that it has a reasonable plan coherence score based on the provided information."}}, {   "plan_coherence":  {"score": 5,  "justification":  "The reasoning has a high score indicating that it accurately identifies plan coherence issues based on the provided information."}}],   "critical_failures":  ["<list any dealbreaker issues>"],   "suggestions":  ["<list improvement recommendations>"]}}
 ```
 
-## Evaluation Rubric
-
-The following JSON contains the evaluation rubric for the task of top-down grasping with an arm-mounted robotic manipulator.
+Overall _score: 5.26319457
+Critical Failures: <list any dealbreaker issues>
+Suggestion: <list improvement recommendations>
+```

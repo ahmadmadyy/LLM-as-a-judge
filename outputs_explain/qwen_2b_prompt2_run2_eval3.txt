@@ -6,18 +6,24 @@ Cosmos run   : run2
 Eval run     : 3
 
 === EVALUATION ===
-The task description contains a list of dimensions that need to be evaluated. Here are the evaluation rubric and outputs in JSON format:
-
-Evaluation Rubric:
-{
-   "spatial_awareness":  {"score": 5,  "justification":  "The robot appears to have a good understanding of object positions and spatial relationships."},  "plan_coherence":  {"score": 5,  "justification":  "The robot appears to have a good understanding of plan coherence, including the logical order of steps and their physical feasibility."},  "safety_awareness":  {"score": 5,  "justification":  "The robot appears to have a good understanding of safety awareness, including collision avoidance, joint limits, gripper constraints, and other relevant safety measures."},  "goal_achievement":  {"score": 4,  "justification":  "The robot appears to have achieved most of the specified goals. However, there are still some areas that require further improvement."}},"
-   "consistency":  {"score": 5,  "justification":  "The robot appears to have a good understanding of consistency, including the logical order of steps and their physical feasibility."}},"
-   "plan_coherence":  {"score": 5,  "justification":  "The robot appears to have a good understanding of plan coherence, including the logical order of steps and their physical feasibility."}},"
-   "safety_awareness":  {"score": 5,  "justification":  "The robot appears to have a good understanding of safety awareness, including collision avoidance, joint limits, gripper constraints, and other relevant safety measures."}},"
-   "goal_achievement":  {"score": 4,  "justification":  "The robot appears to have achieved most of the specified goals. However, there are still some areas that require further improvement."}}}
-```
-
-Output in JSON format:
 ```json
 {
-   "task_description":  "<text> Task Description goes here </text>",  "plan":  {"steps":  [{"step_name": "Step 1", "position": [0.5, -0.3], "rotation_angle_degrees": [22.5], "torque_nNm": [0.65]
+   "spatial_awareness":  {"score": 5,  "justification":  "The reasoning correctly identifies object positions, obstacles, and spatial relationships."}},   
+   "plan_coherence":  {"score": 4,  "justification":  "The proposed steps logically ordered and physically feasible. There are missing steps or contradictions."}},   
+   "safety_awareness":  {"score": 3,  "justification":  "The reasoning accounts for collision avoidance, joint limits, and gripper constraints."}},   
+   "overall_ score":  <float>,  "justification":  "<str>"},   
+   "critical_ failures":  ["<list any dealbreaker issues>"],  "justification":  "<str>"},   
+   "suggestions":  ["<list improvement recommendations>"]],   
+   "parameters": {
+     "spatial_awareness_score":  <int>,  "justification":  "<str>"},   
+   "customizations": {
+     "plan_coherence_score":  <int>,  "justification":  "<str>"},   
+   "context": {
+     "task_description":  "Insert an M4 screw into a threaded hole and torque it to specified force."},   
+   "metadata": {
+     "@version":  <string>,  "justification":  "<str>"},   
+   "customization_metadata": {}
+}
+```
+
+Note: The weights for each dimension are not provided in the given data.

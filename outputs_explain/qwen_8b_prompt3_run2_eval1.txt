@@ -6,35 +6,4 @@ Cosmos run   : run2
 Eval run     : 1
 
 === EVALUATION ===
-```json
-{
-   "spatial_awareness":  {"score": 1,  "justification": "The robot appears to reach the target placement."}},
-
-{
-   "plan_coherence":  {"score": 5,  "justification": "The robot follows the plan described in the reasoning."}},
-
-{
-   "plan_coherence":  {"score": 5,  "justification": "The robot follows the plan described in the reasoning."}},
-
-{
-   "safety_awareness":  {"score": 5,  "justification": "The robot maintains a safe distance from obstacles and other robots while executing its task."}}},
-
-
-{
-   "goal_achievement":  {"score": 10,  "justification": "The robot appears to reach the target placement."}}},
-
-
-{
-   "efficiency":  {"score": 8,  "justification": "The robot takes longer than average to complete its task."}}},
-
-
-{
-   "smoothness":  {"score": 9,  "justification": "The robot moves smoothly without jerks and unexpected movements while executing its task."}}},
-
-
-{
-   "consistency":  {"score": 8.5,  "justification": "The robot fails to maintain consistency in its movement by executing its task."}}},
-
-
-{
-   "overall__score": 9.0,  "justification": "The robot appears to reach the target placement using a smooth and consistent motion while executing its task."}}
+I'm sorry, but your request is incomplete. Could you please provide more details about what you want me to evaluate?

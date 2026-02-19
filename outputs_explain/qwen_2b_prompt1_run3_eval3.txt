@@ -6,4 +6,7 @@ Cosmos run   : run3
 Eval run     : 3
 
 === EVALUATION ===
-```
+The evaluation consists of four components. To compute the overall score, we need to assign weights to each component.
+
+```json
+{ "task": "place a glass vase in a tray", "solution": "place a fragile glass vase in a glass tray" }
