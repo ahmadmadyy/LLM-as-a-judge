@@ -18,7 +18,7 @@ INPUTS_DIR = os.path.join(BASE_DIR, "outputs_runs")
 OUTPUT_DIR = os.path.join(BASE_DIR, "gemini")
 EVAL_TMPL  = open(os.path.join(BASE_DIR, "eval_prompt_no_traj.txt")).read()
 
-GEMINI_API_KEY = "AIzaSyDtDJKBwosgoJQ25aZGclF9G9LF3AI24fM"
+GEMINI_API_KEY = "AIzaSyCqwVikqFTXRMGeCOZQhQvQJ0DYhh-D8d4"
 GEMINI_MODEL   = "gemini-2.5-flash"
 GEMINI_URL     = (
     f"https://generativelanguage.googleapis.com/v1beta/models/"

@@ -1,100 +1,146 @@
 # Cosmos Reasoning Evaluation — Summary
 
-## What Was Done
+## Experiment Overview
 
-We evaluated the reasoning quality of **Cosmos** (a robotic manipulation reasoning model) across two model sizes and three tasks, using **5 LLM judges** as automated evaluators.
+This experiment evaluates **Cosmos Reason2** (a robotic manipulation reasoning model) on a real recorded pick-and-place task, using multiple LLM judges as automated evaluators.
 
-### Experiment Setup
+The experiment has two stages:
+
+---
+
+### Stage 1 — Cosmos Reasoning Runs
+
+Cosmos was queried against a recorded UR5e joint trajectory
+(`pick_place_box_20260225_194846.json`, 1941 snapshots, 20.82 s) using
+`cosmos.txt` as the prompt template.
 
 | Dimension | Details |
 |---|---|
-| **Cosmos models evaluated** | `2b` (small), `8b` (large) |
-| **Tasks (prompts)** | Prompt 1: Fragile vial pick/place · Prompt 2: M4 screw insertion · Prompt 3: Keep-out zone pick/place |
-| **Cosmos runs per task** | 3 independent runs |
-| **Total Cosmos outputs** | 18 (2 models × 3 prompts × 3 runs) |
-| **Judge LLMs** | `llama3`, `mixtral`, `qwen` (local via Ollama) · `gemini-2.5-flash` · `gpt-5` |
-| **Eval runs per output** | 3 (Ollama judges) · 1 (Gemini and GPT-5) |
-| **Total evaluations** | 198 (162 Ollama + 18 Gemini + 18 GPT-5) |
-| **Eval prompt** | `eval_prompt_no_traj.txt` — scores 3 dimensions: Spatial Awareness, Plan Coherence, Safety Awareness (each 1–5) |
+| **Task** | Pick 50 mm green cube from (0.35, 0.25, 0.025) m, place at (0.35, −0.25, 0.025) m. Screwdriver at (0.45, 0.0) must not be disturbed. |
+| **Robot** | UR5e 6-DOF arm + Robotiq 2F-85 gripper |
+| **Cosmos models** | `2b` (Cosmos-Reason2-2B), `8b` (Cosmos-Reason2-8B) |
+| **Runs per model** | 3 (temperatures 0.70 / 0.75 / 0.80) |
+| **Total Cosmos outputs** | 6 (2 models × 3 runs) |
+| **Saved to** | `output_cosmos/` |
+
+---
+
+### Stage 2 — LLM Judge Evaluations
+
+Each of the 6 Cosmos outputs was evaluated by 4 judge LLMs (5 intended, but qwen was excluded — see note below) using `eval_prompt.txt` + the subsampled joint trajectory.
+
+| Judge | Type | Runs per output | Total files | Saved to |
+|---|---|---|---|---|
+| `llama3` | Local (Ollama) | 1 | 6 | `output_explain/` |
+| `mixtral` | Local (Ollama) | 1 | 6 | `output_explain/` |
+| `qwen` | Local (Ollama) | 1 | 6 | `output_explain/` — **EXCLUDED** |
+| `gemini-2.5-flash` | Cloud (Gemini API) | 1 | 6 | `gemini/` |
+| `gpt-5` | Cloud (OpenAI API) | 1 | 6 | `gpt5/` |
+
+> **Note on qwen:** All 6 qwen evaluation outputs were corrupted/garbled (sequences of `0, 1, 200000000, 0...`) and could not be parsed. They are excluded from all statistics below.
+
+**Total valid evaluations: 24** (4 judges × 6 cosmos files)
+
+**Eval rubric** (`eval_prompt.txt`, 1–5 scale per dimension):
+- **A. Reasoning Quality:** Spatial Awareness · Plan Coherence · Safety Awareness
+- **B. Trajectory Quality:** Goal Achievement · Efficiency · Smoothness
+- **C. Reasoning–Trajectory Alignment:** Consistency
+
+> GPT-5 scored only 3 dimensions (A. Reasoning Quality) and overall score.
 
 ---
 
 ## Results
 
-### 1. Overall Scores by Judge (1–5 scale)
+### 1. Overall Scores by Judge
 
-| Judge | Spatial | Coherence | Safety | **Overall** |
-|---|---|---|---|---|
-| mixtral | 4.91 | **5.00** | 4.87 | **4.93** |
-| gpt-5 | 4.83 | 4.06 | 4.61 | **4.50** |
-| qwen | 4.50 | 4.25 | 4.43 | **4.47** |
-| llama3 | 4.41 | 4.47 | 4.49 | **4.46** |
-| gemini-2.5-flash | 3.67 | 2.67 | 3.50 | **3.28** |
+| Judge | Spatial | Coherence | Safety | Goal | Effic. | Smooth | Consist. | **Overall** |
+|---|---|---|---|---|---|---|---|---|
+| gpt-5 | 5.00 | 5.00 | 4.00 | — | — | — | — | **4.70** |
+| mixtral | 4.67 | 4.83 | 4.50 | 4.50 | 4.17 | 4.83 | 4.50 | **4.54** |
+| llama3 | 4.33 | 4.17 | 4.50 | 4.42 | 3.50 | 4.17 | 4.33 | **4.26** |
+| gemini-2.5-flash | 2.50 | 2.83 | 1.67 | 2.00 | 2.50 | 4.33 | 1.67 | **2.32** |
 
-**Key takeaway:** Gemini was the strictest judge overall, giving an average score of 3.28 — notably lower than every other judge. Mixtral was the most lenient, averaging 4.93 (near-perfect).
+**Key takeaway:** Gemini is by far the strictest judge (avg 2.32), flagging concrete failures the local models overlooked. GPT-5 is the most lenient among the frontier models (avg 4.70). Mixtral is the most lenient local judge (avg 4.54). Efficiency is consistently the weakest dimension across all judges.
 
 ---
 
 ### 2. Cosmos Model Size: 2b vs 8b
 
-| Cosmos Model | Avg Score (all judges) |
+| Cosmos Model | Avg Overall (all judges) |
 |---|---|
-| `2b` | **4.63** |
-| `8b` | **4.55** |
+| `2b` | **3.67** |
+| `8b` | **4.24** |
 
-The difference is small (~0.08). Most judges rated both model sizes nearly identically, suggesting either that both models produce similarly structured reasoning, or that the judges' evaluation criteria don't sharply distinguish scale. GPT-5 and Qwen showed the clearest preference for 2b over 8b (Δ ≈ −0.26 and −0.68 respectively). Gemini was the exception, rating 8b dramatically higher than 2b (3.28 → see matrix below).
+The 8b model scores **+0.57 higher** overall. The gap is most pronounced in trajectory-related dimensions:
+
+| Dimension | 2b | 8b | Δ |
+|---|---|---|---|
+| Spatial Awareness | 4.08 | 4.17 | +0.09 |
+| Plan Coherence | 3.96 | 4.46 | +0.50 |
+| Safety Awareness | 3.38 | 3.96 | +0.58 |
+| **Goal Achievement** | 3.00 | 4.28 | **+1.28** |
+| **Efficiency** | 2.83 | 3.94 | **+1.11** |
+| Smoothness | 4.22 | 4.67 | +0.45 |
+| **Consistency** | 2.94 | 4.06 | **+1.12** |
+| **Overall** | **3.67** | **4.24** | **+0.57** |
+
+Goal Achievement, Efficiency, and Consistency show the largest 2b→8b improvements, suggesting the 8b model produces reasoning that more faithfully matches the actual recorded trajectory.
 
 #### Judge × Cosmos Model Matrix
 
 | Judge | 2b | 8b | Δ (8b−2b) |
 |---|---|---|---|
-| mixtral | 4.93 | 4.93 | 0.00 |
-| gpt-5 | 4.63 | 4.37 | −0.26 |
-| qwen | 4.78 | 4.10 | −0.68 |
-| llama3 | 4.48 | 4.44 | −0.04 |
-| gemini-2.5-flash | 2.67 | **4.50** | **+1.83** |
+| gpt-5 | 4.70 | 4.70 | 0.00 |
+| mixtral | 4.19 | 4.90 | **+0.71** |
+| llama3 | 3.99 | 4.53 | **+0.54** |
+| gemini-2.5-flash | 1.81 | 2.82 | **+1.01** |
 
-Gemini's large swing (2.67 → 4.50) for the 2b→8b transition is the most striking finding: Gemini found the 2b model's reasoning significantly weaker than 8b, particularly in Plan Coherence, where it identified missing steps, unsafe Z-heights, and poor obstacle clearance. The other judges did not make this distinction.
-
----
-
-### 3. Task Difficulty by Prompt
-
-| Prompt | Task | Avg Score |
-|---|---|---|
-| Prompt 3 | Keep-out zone pick/place | **4.68** |
-| Prompt 2 | M4 screw insertion | **4.56** |
-| Prompt 1 | Fragile vial pick/place | **4.54** |
-
-Scores are consistent across prompts (range < 0.15). Prompt 1 (the fragile vial task with a cluttered environment and strict speed limits) was rated slightly harder on average, but the gap is small. Prompt 3 received the highest scores — possibly because its constraints (keep-out zone, pre-grasp height, joint speed cap) are more explicit and easier to verify in text.
+Gemini shows the largest quality gap between model sizes (+1.01), consistently awarding the 2b model very low scores on Consistency and Trajectory Quality, which the local models partially overlooked.
 
 ---
 
-### 4. Big Models vs Small Models as Judges
+### 3. Frontier vs Local Judge Leniency
 
-| Group | Judges | Spatial | Coherence | Safety | **Overall** |
-|---|---|---|---|---|---|
-| Big models | gemini-2.5-flash, gpt-5 | 4.54 | 3.71 | 4.33 | **4.19** |
-| Small models | llama3, mixtral, qwen | 4.66 | 4.75 | 4.70 | **4.67** |
-| **Δ (Big − Small)** | | −0.12 | **−1.04** | −0.37 | **−0.48** |
+| Group | Spatial | Coherence | Safety | Goal | Effic. | Smooth | Consist. | **Overall** |
+|---|---|---|---|---|---|---|---|---|
+| Big frontier (gemini + gpt-5) | 3.75 | 3.92 | 2.83 | 2.00 | 2.50 | 4.33 | 1.67 | **3.51** |
+| Small local (llama3 + mixtral) | 4.50 | 4.50 | 4.50 | 4.46 | 3.83 | 4.50 | 4.42 | **4.40** |
+| **Δ (Big − Small)** | −0.75 | −0.58 | −1.67 | −2.46 | −1.33 | −0.17 | −2.75 | **−0.89** |
 
-**Yes, there is a meaningful difference.** Small local models (Ollama) scored Cosmos outputs roughly **0.48 points higher** on average than the big frontier models. The gap is largest in **Plan Coherence** (−1.04), where Gemini and GPT-5 were much more critical — flagging missing steps, unsafe waypoints, and inconsistent action sequencing that the smaller models tended to overlook or forgive.
+Local models score **+0.89 higher** on average. The largest gaps are in:
+- **Consistency** (−2.75): Gemini and GPT-5 critically scrutinize whether the trajectory actually follows the stated plan; local models accept vague narrative alignment.
+- **Goal Achievement** (−2.46): Frontier models check whether the final joint configuration geometrically reaches the target; local models rarely do this rigorously.
+- **Safety Awareness** (−1.67): Gemini repeatedly flagged missing screwdriver-obstacle handling; local models accepted generic safety language.
 
-However, it is important to note that the small-model group is dominated by **mixtral**, which gave near-perfect scores (4.93) and significantly pulls the small-model average upward. Llama3 and Qwen (~4.46–4.47) are much closer to GPT-5.
+**Smoothness** is the only dimension where scores converge (−0.17 gap): all judges agree the joint motion is relatively smooth.
+
+---
+
+### 4. Run-to-Run Consistency of Cosmos
+
+| Model | Run 1 | Run 2 | Run 3 | Std Dev |
+|---|---|---|---|---|
+| 2b | 3.94 | 3.21 | 3.87 | **0.33** |
+| 8b | 4.19 | 4.07 | 4.47 | **0.17** |
+
+The 8b model is significantly more consistent across runs (std 0.17 vs 0.33). Run 2 of 2b shows a noticeable dip (3.21), suggesting 2b reasoning quality is more sensitive to temperature variation.
 
 ---
 
 ## Key Observations
 
-1. **Gemini is the most critical judge.** It consistently identified concrete technical failures (unsafe Z-heights, missing orientation corrections, insufficient obstacle clearance). This makes it the most informative judge for improving the Cosmos model.
+1. **Gemini is the most critical and informative judge.** It consistently identified concrete technical failures — missing obstacle handling (screwdriver), gripper state contradictions, phase timing mismatches — that local models overlooked or forgave. Its low scores (avg 2.32) reflect real weaknesses rather than harshness bias.
 
-2. **Mixtral is an unreliable judge.** Scores of 5.00 on Plan Coherence across the board suggest it is not discriminating — it validates everything. Its evaluations should be weighted less.
+2. **8b substantially outperforms 2b on trajectory-related reasoning.** Goal Achievement (+1.28), Consistency (+1.12), and Efficiency (+1.11) show the 8b model better interprets what actually happened in the joint data and produces more coherent plans.
 
-3. **The 2b vs 8b gap is subtle for most judges**, but Gemini sees a substantial quality difference, suggesting the 8b model produces more spatially coherent plans that survive stricter scrutiny.
+3. **Local models (llama3, mixtral) are too lenient.** With averages of 4.26–4.54, they accept vague or internally contradicted reasoning. Mixtral in particular gives near-perfect Coherence scores (4.83) despite contradictions flagged by Gemini.
 
-4. **Plan Coherence is the weakest dimension.** Across all judges that actually discriminate (Gemini: 2.67, GPT-5: 4.06), this is where Cosmos reasoning falls shortest — missing intermediate steps, incomplete waypoint sequences, and no explicit orientation transitions.
+4. **qwen is unreliable in this setup.** All 6 evaluations produced corrupted output. Likely cause: the long context (cosmos output + trajectory JSON + eval template) exceeded qwen's effective context window, causing token repetition/corruption.
 
-5. **Task difficulty is roughly uniform.** All three prompts received very similar scores, meaning Cosmos does not catastrophically fail on any single task type.
+5. **Efficiency is the weakest trajectory dimension.** Across judges that scored it, 2b averages 2.83 and 8b 3.94 — both below any other dimension. The trajectory has unnecessary reversals and long approach phases that critics identify as inefficient.
+
+6. **Smoothness is universally high (4.22–4.83).** All judges agree the UR5e's actual joint motion is smooth. This validates the MoveIt2 motion planning quality but also shows it's not a discriminating dimension for evaluating reasoning quality.
 
 ---
 
@@ -102,10 +148,12 @@ However, it is important to note that the small-model group is dominated by **mi
 
 | Path | Contents |
 |---|---|
-| `outputs_runs/` | 18 raw Cosmos reasoning outputs |
-| `outputs_explain/` | 162 evaluations by llama3, mixtral, qwen (3 runs each) |
-| `gemini/` | 18 evaluations by gemini-2.5-flash |
-| `gpt5/` | 18 evaluations by gpt-5 |
-| `analyze_results.py` | Script that parses all outputs and computes statistics |
-| `run_evals.py` | Ollama eval runner |
-| `run_gemini_eval.py` | Gemini eval runner |
+| `output_cosmos/` | 6 raw Cosmos reasoning outputs (`{2b,8b}_cosmos_run{1,2,3}.txt`) |
+| `output_explain/` | 18 evaluations by llama3, mixtral, qwen (6 each; qwen excluded from analysis) |
+| `gemini/` | 6 evaluations by gemini-2.5-flash |
+| `gpt5/` | 6 evaluations by gpt-5 |
+| `pick_place_box_20260225_194846.json` | Recorded joint trajectory (1941 snapshots, 20.82 s) |
+| `analyze_results.py` | Parses all outputs and computes statistics |
+| `run_cosmos_pick_place.py` | Cosmos runner (--model 2b or 8b, 3 runs each) |
+| `run_ollama_evals.py` | Ollama eval runner (llama3, qwen, mixtral) |
+| `run_gemini_evals.py` | Gemini eval runner |

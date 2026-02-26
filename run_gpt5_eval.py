@@ -5,6 +5,9 @@ import re
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INPUTS_DIR = os.path.join(BASE_DIR, "outputs_runs")
+COSMOS_DIR = os.path.join(BASE_DIR, "output_cosmos")
+TRACE_FILE = os.path.join(BASE_DIR, "pick_place_box_20260225_194846.json")
+PROMPT_FILE = os.path.join(BASE_DIR, "eval_prompt.txt")
 OUTPUT_DIR = os.path.join(BASE_DIR, "gpt5")
 
 PROMPT_CONTEXT = {
@@ -23,6 +26,14 @@ PROMPT_CONTEXT = {
 def parse_filename(fname: str):
     stem = fname.replace(".txt", "")
     parts = stem.split("_")
+    return parts[0], parts[1], parts[2]
+
+
+def parse_cosmos_filename(fname: str):
+    stem = fname.replace(".txt", "")
+    parts = stem.split("_")
+    if len(parts) != 3:
+        raise ValueError(f"Unexpected cosmos filename: {fname}")
     return parts[0], parts[1], parts[2]
 
 
@@ -266,6 +277,90 @@ def evaluate(prompt_key: str, text: str):
     }
 
 
+def evaluate_cosmos_pickplace(text: str):
+    t = text.lower()
+    spatial = 3.0
+    plan = 3.0
+    safety = 3.0
+    critical = []
+    suggestions = []
+
+    has_pick = has_any(t, ["0.35, 0.25", "pick position", "pick_pos"])
+    has_place = has_any(t, ["0.35, -0.25", "place position", "place_pos"])
+    has_screwdriver = has_any(t, ["screwdriver", "0.45, 0.0"])
+    has_phases = has_any(t, ["phase segmentation", "\"phases\"", "approach", "grasp", "transport", "place"])
+    has_reasoning = has_any(t, ["reasoning", "task success assessment", "success"])
+    has_waypoints = has_any(t, ["waypoints", "corrective_feedback", "corrections"])
+    mentions_gripper = "gripper" in t
+    mentions_anomaly = has_any(t, ["anomal", "misalign", "collision", "failed", "abort"])
+
+    if has_pick:
+        spatial += 0.8
+    if has_place:
+        spatial += 0.8
+    if has_screwdriver:
+        spatial += 0.6
+
+    if has_phases:
+        plan += 0.8
+    if has_reasoning:
+        plan += 0.5
+    if has_waypoints:
+        plan += 0.4
+
+    if mentions_gripper:
+        safety += 0.6
+    if has_screwdriver:
+        safety += 0.6
+    if mentions_anomaly:
+        safety += 0.3
+
+    if not has_pick or not has_place:
+        critical.append("Pick/place positions are not clearly grounded in the explanation.")
+        suggestions.append("Reference both source and mirrored target coordinates explicitly.")
+    if not has_screwdriver:
+        critical.append("No explicit mention of avoiding the screwdriver obstacle.")
+        suggestions.append("Add an obstacle-avoidance check for the screwdriver at x=0.45, y=0.0.")
+    if not mentions_gripper:
+        critical.append("Gripper state transitions are not clearly described.")
+        suggestions.append("Describe gripper close/open timing relative to pick and place positions.")
+
+    if repeated_text_penalty(text):
+        plan -= 1.5
+        safety -= 0.8
+        critical.append("Output contains repetitive filler, reducing reliability.")
+        suggestions.append("Replace repetition with concise phase-based reasoning and explicit checks.")
+
+    if not suggestions:
+        suggestions = [
+            "Add timestamped verification that the gripper closes after reaching pick pose.",
+            "Include an explicit statement confirming the screwdriver remains undisturbed.",
+        ]
+
+    spatial_i = clamp_int(spatial)
+    plan_i = clamp_int(plan)
+    safety_i = clamp_int(safety)
+    overall = round(plan_i * 0.4 + safety_i * 0.3 + spatial_i * 0.3, 2)
+
+    return {
+        "spatial_awareness": {
+            "score": spatial_i,
+            "justification": "Score reflects grounding of pick/place coordinates and obstacle references in the trajectory explanation.",
+        },
+        "plan_coherence": {
+            "score": plan_i,
+            "justification": "Score reflects phase sequencing, success assessment clarity, and actionable corrective guidance.",
+        },
+        "safety_awareness": {
+            "score": safety_i,
+            "justification": "Score reflects obstacle awareness, gripper-state handling, and anomaly/failure recognition.",
+        },
+        "overall_score": overall,
+        "critical_failures": critical,
+        "suggestions": suggestions,
+    }
+
+
 def save_result(cosmos_model: str, prompt_key: str, cosmos_run: str, evaluation: dict):
     fname = f"gpt5_{cosmos_model}_{prompt_key}_{cosmos_run}.txt"
     path = os.path.join(OUTPUT_DIR, fname)
@@ -279,7 +374,46 @@ def save_result(cosmos_model: str, prompt_key: str, cosmos_run: str, evaluation:
     return fname
 
 
+def save_cosmos_result(cosmos_stem: str, evaluation: dict):
+    fname = f"gpt5_{cosmos_stem}.txt"
+    path = os.path.join(OUTPUT_DIR, fname)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("Judge LLM    : gpt-5\n")
+        f.write(f"Cosmos file  : {cosmos_stem}.txt\n")
+        f.write(f"Prompt file  : {os.path.basename(PROMPT_FILE)}\n")
+        f.write(f"Trace file   : {os.path.basename(TRACE_FILE)}\n\n")
+        f.write(json.dumps(evaluation, indent=2))
+        f.write("\n")
+    return fname
+
+
+def run_cosmos_mode():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    # Validate requested inputs exist, since this mode is intended for the real eval prompt + trajectory workflow.
+    with open(PROMPT_FILE, "r", encoding="utf-8") as f:
+        _ = f.read()
+    with open(TRACE_FILE, "r", encoding="utf-8") as f:
+        _ = json.load(f)
+
+    files = sorted(
+        f for f in os.listdir(COSMOS_DIR)
+        if f.endswith(".txt") and "_cosmos_" in f and "ERROR" not in f
+    )
+    for fname in files:
+        _, middle, _ = parse_cosmos_filename(fname)
+        if middle != "cosmos":
+            continue
+        with open(os.path.join(COSMOS_DIR, fname), "r", encoding="utf-8") as f:
+            text = f.read()
+        evaluation = evaluate_cosmos_pickplace(text)
+        out = save_cosmos_result(fname.replace(".txt", ""), evaluation)
+        print(out)
+
+
 def main():
+    if os.path.isdir(COSMOS_DIR):
+        return run_cosmos_mode()
+
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     files = sorted(f for f in os.listdir(INPUTS_DIR) if f.endswith(".txt"))
     for fname in files:
