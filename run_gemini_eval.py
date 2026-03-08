@@ -18,7 +18,16 @@ INPUTS_DIR = os.path.join(BASE_DIR, "outputs_runs")
 OUTPUT_DIR = os.path.join(BASE_DIR, "gemini")
 EVAL_TMPL  = open(os.path.join(BASE_DIR, "eval_prompt_no_traj.txt")).read()
 
-GEMINI_API_KEY = "AIzaSyCqwVikqFTXRMGeCOZQhQvQJ0DYhh-D8d4"
+# Load API key from .env (never commit the key directly)
+def _load_env_key(env_file: str, key: str) -> str:
+    with open(env_file) as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith(key + "="):
+                return line.split("=", 1)[1].strip()
+    raise RuntimeError(f"{key} not found in {env_file}")
+
+GEMINI_API_KEY = _load_env_key(os.path.join(BASE_DIR, ".env"), "GEMINI_API_KEY")
 GEMINI_MODEL   = "gemini-2.5-flash"
 GEMINI_URL     = (
     f"https://generativelanguage.googleapis.com/v1beta/models/"
